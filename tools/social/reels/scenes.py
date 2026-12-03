@@ -81,25 +81,30 @@ WRAP = lambda lab, big, sub, extra='': S(PILL('Tu año 2026 · versión negocio 
 DOOR = lambda n, tip, sub: S(f'<div class="pill" style="color:#fca5a5;background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.5)">Casilla {n} 🎁</div>'
        f'<div class="counter" style="color:#e8c766;font-size:260px">{n}</div><div class="fact" style="font-size:80px;margin-top:30px">{tip}</div><p>{sub}</p>')
 
+LENS = lambda blur, label, sub: S(f'<div class="pill" style="color:#c4b5fd;background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.5)">{label}</div>'
+       f'<div style="filter:blur({blur}px)">{SEARCH}</div><p>{sub}</p>', '' if blur == 0 else 'or')
+GIFT = lambda emo, sector, gift, why: S(PILL('Su regalo de Navidad 🎁','#fca5a5','rgba(239,68,68,.12)','rgba(239,68,68,.5)')
+       + f'<div class="react" style="margin-top:0">{emo}</div><div class="lab" style="margin-top:40px">{sector}</div><div class="fact" style="font-size:86px">{gift}</div><p>{why}</p>')
+
 REELS = {
- 'reel-2026-12-01-resumen-ano': [
-   S('<div class="pill" style="color:#c4b5fd;background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.5)">Trend 🎧</div><h1>Ya salen los resúmenes del año… <span class="g">este es el de tu negocio</span></h1><p>Si te ves en alguno, no eres el único.</p>'),
-   WRAP('Tu canción más escuchada', '«¿A qué hora abrís mañana?» 🔁', 'La has oído en bucle todo el año.'),
-   WRAP('Tu momento del día', 'Mensajes a las 23:00 💬', 'Clientes con ganas de reservar… y tú ya dormido.', 'or'),
-   WRAP('Tu frase del año', '«Ya te paso la web… bueno, búscanos en Google» 🙈', 'La web que siempre ibas a actualizar.', 'or'),
-   WRAP('Tu cliente fiel', 'Vino todo el año… y nunca dejó su opinión ⭐', 'Porque nadie se lo puso fácil.'),
-   S('<div class="pill" style="color:#86efac;background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.5)">El resumen que quieres en 2027 ✨</div>'
-     + CHECKS(['Horario y precios claros en tu web', 'WhatsApp a un toque', 'Una ficha de Google cuidada', 'Opinar en un toque con NFC'])),
-   END('¿Cuál ha sido <span class="g">tu momento del año</span>?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
+ 'reel-2026-12-08-limpio-lente': [
+   S('<div class="pill" style="color:#c4b5fd;background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.5)">Trend 🧽</div><h1>Así ven muchos negocios <span class="g">en internet</span>…</h1><p>Espera, que algo falla con la imagen 👇</p>'),
+   LENS(16, 'Tu negocio en Google 😵‍💫', 'Borroso: sin horario claro, sin fotos, sin web…'),
+   S('<div class="react" style="margin-top:0">🧽</div><h1 style="margin-top:50px">Espera… <span class="g">que limpio la lente</span></h1>', 'or'),
+   LENS(0, 'Ahora sí ✨', 'Horario al día, opiniones a la vista y web a un toque.'),
+   S('<div class="new"><div class="hero"><b>Tu Negocio</b><span>Lo que haces, claro y en una línea</span></div><div class="row"><div class="btn b1">WhatsApp</div><div class="btn b2">Cómo llegar</div></div><div class="info">Horario · Servicios · Precios orientativos</div></div><p>Una web que se entiende en el móvil.</p>'),
+   S('<div class="pill" style="color:#86efac;background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.5)">Para que te vean nítido ✨</div>'
+     + CHECKS(['Web clara y rápida en el móvil', 'Ficha de Google cuidada', 'WhatsApp a un toque', 'Opinar fácil con NFC', 'Vídeos verticales'])),
+   END('¿Tu negocio se ve <span class="g">nítido o borroso</span>?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
  ],
- 'reel-2026-12-04-calendario-adviento': [
-   S('<div class="pill" style="color:#fca5a5;background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.5)">Adviento 🎄</div><h1>El calendario de Adviento <span class="g">de tu negocio</span></h1><p>Una casilla, una mejora pequeña. Abre las 5 👇</p>', 'or'),
-   DOOR(1, 'Horario de fiestas en tu ficha de Google', 'Para que nadie vaya y se encuentre cerrado.'),
-   DOOR(2, 'Botón de WhatsApp visible en tu web', 'Que pedir cita sea cuestión de un toque.'),
-   DOOR(3, 'Fotos nuevas del local decorado', 'Lo real da más confianza que cualquier foto de catálogo.'),
-   DOOR(4, 'Un vídeo vertical de 15 segundos', 'Enseña lo que haces, aunque sea con el móvil.'),
-   DOOR(5, 'Ponles fácil dejar su opinión', 'Por ejemplo, con una tarjeta NFC en el mostrador.'),
-   END('¿Cuál abres <span class="g">primero</span>?', 'Te ayudamos con cualquiera de las 5, sin esperar a enero.'),
+ 'reel-2026-12-10-regalos-negocio': [
+   S(PILL('Navidad 🎁','#fca5a5','rgba(239,68,68,.12)','rgba(239,68,68,.5)') + '<h1>Si tu negocio pidiera <span class="g">un regalo esta Navidad</span>…</h1><p>Busca el tuyo 👇</p>', 'or'),
+   GIFT('💇‍♀️', 'Peluquería y estética', 'Citas por WhatsApp en un toque', 'Menos llamadas con las manos ocupadas.'),
+   GIFT('🍽️', 'Restaurante', 'Carta QR siempre al día', 'Cambias un precio sin reimprimir nada.'),
+   GIFT('🔧', 'Taller', 'Ficha de Google con fotos reales', 'Para que te encuentren justo cuando te necesitan.'),
+   GIFT('🛍️', 'Tienda', 'Tarjeta NFC de reseñas en el mostrador', 'Para que opinar sea cosa de un toque.'),
+   GIFT('🏋️', 'Gimnasio o academia', 'Web con horarios y precios claros', 'Menos preguntas repetidas por mensaje.'),
+   END('¿Qué regalo pide <span class="g">el tuyo</span>?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
  ],
 }
 
