@@ -264,7 +264,7 @@ export default {
       // El widget del asistente se carga desde webs de clientes: necesita CORS para el import().
       // Solo ese archivo: abrirlo a todo /asistentes/*.js dejaba que cualquier web se trajera
       // también el código de servidor que haya publicado ahí.
-      if (url.pathname === "/asistentes/asistente.js" && r.ok) {
+      if ((url.pathname === "/asistentes/asistente.js" || url.pathname === "/asistentes/sectores.js") && r.ok) {
         const h = new Headers(r.headers); h.set("Access-Control-Allow-Origin", "*");
         return new Response(r.body, { status: r.status, headers: h });
       }

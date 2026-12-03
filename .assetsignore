@@ -26,7 +26,6 @@ asistentes/facturas.js
 asistentes/festivos.js
 asistentes/horario.js
 asistentes/registro.js
-asistentes/sectores.js
 asistentes/schema-alumnos.sql
 mesas
 metricas
