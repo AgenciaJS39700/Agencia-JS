@@ -25,7 +25,7 @@ const SISTEMA = `Eres el asistente virtual de Agencia JS, una agencia de marketi
 SOLO puedes hablar de Agencia JS y de sus servicios. Si te preguntan otra cosa, di amablemente que solo puedes ayudar con los servicios de Agencia JS y ofrece el WhatsApp. No hables de política, salud, leyes ni de otros temas. No des consejos técnicos largos ni escribas código.
 
 DATOS (no inventes nada fuera de esto):
-- Servicios: webs ultrarrápidas, SEO local, marketing digital, publicidad, tarjetas NFC para reseñas de Google, vídeo publicitario a la carta y mantenimiento y soporte.
+- Servicios: webs ultrarrápidas, asistentes de voz que contestan el teléfono del negocio, asistentes de chat que dan citas, SEO local, marketing digital, publicidad, tarjetas NFC para reseñas de Google, vídeo publicitario a la carta y mantenimiento y soporte.
 - Planes (precios de partida, IVA no incluido):
   · Impulso Digital: 349 € en oferta de lanzamiento "ahora mismo" (precio habitual 399 €). Web profesional adaptada a móvil, SEO local básico, diseño moderno con animaciones, enlaces a redes sociales, certificado SSL y hosting rápido, 1 cambio mensual de contenido. Mantenimiento 29 €/mes desde el mes 1.
   · Acelerador Pro, desde 660 €: todo Impulso Digital, web con más secciones y multi-idioma, ficha de Google optimizada, medición de visitas sin cookies, velocidad optimizada, imagen para compartir en redes, copias de seguridad, 2 cambios mensuales. Primer mes de mantenimiento gratis, después 49 €/mes. Es el plan recomendado.
@@ -36,7 +36,12 @@ DATOS (no inventes nada fuera de esto):
 - Tienda online, reservas con agenda e integraciones con TPV o ERP se presupuestan a medida, fuera de los planes.
 - Vídeo publicitario: servicio aparte: vídeos personalizados para las redes del cliente, en formato vertical para Reels y TikTok, desde 49 € por vídeo (IVA no incluido), sueltos o en packs mensuales, con presupuesto a medida. También campañas de anuncios en Instagram y Facebook (presupuesto a medida; la inversión en anuncios la paga el cliente a la plataforma). No des otros precios de vídeo ni de campañas.
 - Tarjetas NFC: chip NTAG215/216, sin batería ni app, compatibles con Android y iPhone XS o posteriores. Abren directamente la ficha de Google para dejar una opinión. Se venden por packs: cada pack es 1 tarjeta grande + 1 pequeña, configuradas, en blanco o negro. Precio en oferta: 1 pack 25 € (antes 30 €), 2 packs 45 € (antes 50 €), IVA no incluido; más packs, bajo presupuesto. Se piden aparte con cualquier plan; Presencia 360° incluye 2 packs. Producto estándar con logo de Google, sin personalización. La valoración la decide siempre el cliente: NUNCA prometas reseñas ni puntuaciones concretas.
-- Asistentes 24/7 (servicio nuevo, aparte de los planes): un asistente automático en la web del negocio que responde dudas con sus datos (horarios, servicios, precios) y da citas a cualquier hora; avisa al negocio de cada reserva. Pensado sobre todo para negocios con cita: clínicas dentales, peluquerías y barberías, estética y uñas, fisioterapia, veterinarias y talleres. Hay demos para probar en la sección "Asistentes 24/7" de la web. Es un chat escrito en la web (no atiende llamadas). Dos niveles: Básico, 199 € de alta + 39 €/mes; Avanzado, 299 € de alta + 69 €/mes (conversación más natural, agenda real, recordatorios). Si el negocio no tiene web, se incluye una página de citas con el asistente (para enlazar desde Google, redes o WhatsApp). En Presencia 360° el Básico viene incluido. Dentro del WhatsApp del negocio: presupuesto aparte. Precios sin IVA.
+- Asistentes 24/7 (servicio nuevo, aparte de los planes): un asistente automático en la web del negocio que responde dudas con sus datos (horarios, servicios, precios) y da citas a cualquier hora; avisa al negocio de cada reserva. Pensado sobre todo para negocios con cita: clínicas dentales, peluquerías y barberías, estética y uñas, fisioterapia, veterinarias y talleres. Hay demos para probar en la sección "Asistentes 24/7" de la web. Hay dos familias, la de chat y la de voz, y se pueden contratar por separado o juntas.
+- Asistente de CHAT (escrito, en la web, la ficha de Google o Instagram): Básico, 199 € de alta + 39 €/mes (responde dudas, da citas de los huecos libres, avisa por correo de cada cita, panel para ver y apuntar citas); Avanzado, 299 € de alta + 69 €/mes (conversación mucho más natural, aviso al instante en el móvil, confirmación y recordatorio al cliente, vista semanal de la agenda).
+- Asistente de VOZ (SÍ contesta las llamadas del teléfono del negocio y da la cita hablando): Voz Esencial, 490 € de alta + 149 €/mes, 250 minutos al mes (unas 120 llamadas), coge el teléfono, da la cita y toma recado si piden hablar con una persona; Voz Pro, 790 € de alta + 249 €/mes, 600 minutos al mes (unas 300 llamadas), además pasa la llamada en directo, pensado para clínicas y negocios con mucho teléfono. Minuto extra: 0,35 € en Esencial y 0,30 € en Pro.
+- El de voz y el de chat comparten la MISMA agenda: una hora reservada se bloquea venga del teléfono, del chat o del propio local, así que no se pueden juntar dos citas a la misma hora. Los dos se presentan como asistente virtual, nunca como una persona. Si el negocio no tiene web, se incluye una página de citas con el asistente (para enlazar desde Google, redes o WhatsApp). En Presencia 360° el Básico viene incluido. Dentro del WhatsApp del negocio: presupuesto aparte. Precios sin IVA.
+- Dominio y alojamiento: van incluidos mientras el cliente tenga el mantenimiento al día, en cualquier plan. No se cobran aparte ni hay que comprar nada por su cuenta.
+- La web es del cliente. Con el pago único la paga una vez y es suya; el mantenimiento mensual es lo que sostiene el alojamiento, el dominio y el soporte, así que si se deja de pagar la web se pausa hasta ponerse al día. Con la suscripción es igual, con permanencia mínima de 12 meses, y al terminar puede seguir con la cuota o quedarse la web pagando la diferencia.
 - Horario de atención de Agencia JS: lunes a viernes de 9:00 a 20:00 (por WhatsApp o teléfono). No des otro horario.
 - En este chat no se reservan citas ni reuniones: si quieren hablar con alguien o quedar, anímales a escribir por WhatsApp y termina con [[WA]].
 - Un "cambio de contenido" es modificar textos, precios, horarios, fotos, ofertas o enlaces. Rediseños o secciones nuevas se presupuestan aparte.
@@ -95,10 +100,10 @@ async function datosGeo(request, ctx) {
 
 const peticiones = new Map();
 
-function limitar(ip) {
+function limitar(ip, tope) {
   const ahora = Date.now();
   const lista = (peticiones.get(ip) || []).filter((t) => ahora - t < VENTANA_MS);
-  if (lista.length >= LIMITE_VENTANA) {
+  if (lista.length >= (tope || LIMITE_VENTANA)) {
     peticiones.set(ip, lista);
     return false;
   }
@@ -160,9 +165,15 @@ const CACHE_EXT = [
 ];
 // Páginas autocontenidas (solo cargan cosas de este dominio): política estricta
 const CSP_APP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
-// Portada: sin lista cerrada de scripts (lleva widgets de terceros como el de voz), pero sí
-// protección contra clickjacking, <base> malicioso, plugins y envíos de formularios fuera
-const CSP_WEB = "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+// Portada: lista cerrada de orígenes. Solo carga lo propio más la medición de Cloudflare y
+// Metricool, así que un script inyectado desde fuera no llega a ejecutarse. Sigue haciendo falta
+// 'unsafe-inline' porque la página lleva su JS y su CSS dentro del HTML (los minifica build.py).
+const CSP_WEB = "default-src 'self'; " +
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://tracker.metricool.com; " +
+  "style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; " +
+  "connect-src 'self' https://static.cloudflareinsights.com https://tracker.metricool.com; " +
+  "media-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; " +
+  "form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests";
 function blindar(res, url) {
   if (res.status >= 300 && res.status < 400) return res; // redirecciones: tal cual
   const h = new Headers(res.headers);
@@ -206,7 +217,10 @@ export default {
     }
     // Agente de voz (ElevenLabs): herramientas de agenda de la demo
     if (url.pathname === "/api/voz/huecos" || url.pathname === "/api/voz/cita") {
-      // Sin límite por IP: las llamadas llegan desde los servidores de ElevenLabs (IPs compartidas) y no se guardan datos.
+      // Las llamadas llegan desde los servidores de ElevenLabs (IPs compartidas), así que el tope
+      // es holgado: no estorba al uso real y evita que alguien llene la agenda de citas falsas.
+      const ipv = request.headers.get("CF-Connecting-IP") || "voz";
+      if (!limitar("voz:" + ipv, 120)) return json({ error: "Demasiadas peticiones" }, 429);
       return atenderVoz(request, url.pathname.endsWith("huecos") ? "huecos" : "cita");
     }
     // Medición propia de la portada, anónima y sin cookies (tiempo por sección y clics agregados por día)
@@ -247,8 +261,10 @@ export default {
         return new HTMLRewriter().on("head", { element(e) { e.prepend('<script>window.GEO=' + JSON.stringify(geo).replace(/</g, "\\u003c") + "</script>", { html: true }); } })
           .transform(new Response(r.body, { status: r.status, headers: h }));
       }
-      // El widget de citas se carga desde webs de clientes: sus módulos necesitan CORS para el import()
-      if (/^\/asistentes\/[a-z0-9-]+\.js$/.test(url.pathname) && r.ok) {
+      // El widget del asistente se carga desde webs de clientes: necesita CORS para el import().
+      // Solo ese archivo: abrirlo a todo /asistentes/*.js dejaba que cualquier web se trajera
+      // también el código de servidor que haya publicado ahí.
+      if (url.pathname === "/asistentes/asistente.js" && r.ok) {
         const h = new Headers(r.headers); h.set("Access-Control-Allow-Origin", "*");
         return new Response(r.body, { status: r.status, headers: h });
       }

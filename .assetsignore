@@ -15,5 +15,18 @@ asistentes/schema.sql
 asistentes/README.md
 asistentes/push.js
 asistentes/whatsapp.js
+# Código que solo corre en el servidor: va dentro del Worker (lo empaqueta wrangler
+# al hacer el import), así que NO debe servirse como archivo descargable. Publicarlo
+# regalaba a cualquiera el mapa de la API, los nombres de los campos y la lógica de acceso.
+asistentes/alumnos.js
+asistentes/correo.js
+asistentes/equipo-extra.js
+asistentes/eventos.js
+asistentes/facturas.js
+asistentes/festivos.js
+asistentes/horario.js
+asistentes/registro.js
+asistentes/sectores.js
+asistentes/schema-alumnos.sql
 mesas
 metricas
