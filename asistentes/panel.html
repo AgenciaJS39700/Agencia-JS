@@ -304,6 +304,9 @@ const sumar = (f, n) => new Date(Date.parse(f + "T12:00:00Z") + n * 864e5).toISO
 const largo = (f) => { const t = new Date(f + "T12:00:00Z").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }); return t.charAt(0).toUpperCase() + t.slice(1); };
 const KEY = "ajs-panel-" + slug;
 let clave = "", usuario = "", desde = hoyISO(), negocio = null, vista = "lista", ultimo = null, yo = null;
+// Quien gestiona el estudio. El motor ya lo comprueba por su cuenta (403); esto es para no
+// enseñarle a recepción botones que van a darle un error.
+const esDuena = () => !yo || yo.rol === "panel";
 const lunes = (f) => sumar(f, -((new Date(f + "T12:00:00Z").getUTCDay() + 6) % 7));
 try { vista = localStorage.getItem("ajs-vista") === "semana" ? "semana" : "lista"; } catch (e) { /* sin almacenamiento */ }
 $("mf").href = `/panel/${slug}/app.webmanifest`;
@@ -638,7 +641,7 @@ async function verAlumnas(q) {
       <div class="st"><b>${t.bonos || 0}</b><span>bonos activos</span></div>
       <div class="st"><b>${eur(t.mes || 0)}</b><span>cobrado este mes</span></div></div>
      <div class="bar bus"><input id="qAlum" placeholder="Buscar por nombre, correo o teléfono" value="${esc(q || "")}" style="flex:1;min-width:200px">
-      <a class="btn" href="/api/as/${slug}/panel/exportar?que=alumnas&${acc()}" download>Exportar CSV</a></div>
+      ${esDuena() ? `<a class="btn" href="/api/as/${slug}/panel/exportar?que=alumnas&${acc()}" download>Exportar CSV</a>` : ""}</div>
      <p class="vacio">${(t.ofertas || 0) === 1 ? "1 alumna ha aceptado" : (t.ofertas || 0) + " alumnas han aceptado"} recibir ofertas y novedades por correo.</p>` +
     (d.alumnas.length ? d.alumnas.map((a) => `<div class="fila" data-alum="${a.id}">
        <div><b>${esc(a.nombre || a.email)}</b><span>${esc(a.email)}${a.telefono ? " · " + esc(a.telefono) : ""} · ${(a.clases || 0) === 1 ? "1 clase" : (a.clases || 0) + " clases"}</span></div>
@@ -708,15 +711,15 @@ async function verAlumna(id) {
       ${a.nif ? "NIF " + esc(a.nif) + "." : '<button class="enlace" type="button" id="datosFis">Añadir NIF y dirección</button>'}</p>
      ${d.pagos.length ? `<div class="tt-w"><table class="tt"><tbody>${d.pagos.map((p) => `<tr${p.tipo === "rectificativa" ? ' style="color:#fca5a5"' : ""}><td>${corto(p.fecha)}</td><td>${esc(p.concepto)}</td><td>${eur(p.importe)}</td><td>${esc(p.metodo)}</td>
        <td>${p.numero ? `<a class="btn sm" href="/api/as/${slug}/panel/factura?id=${p.id}&${acc()}" target="_blank" rel="noopener">${esc(p.numero)}</a>` : (p.estado === "pagado" ? '<span class="eti">sin factura</span>' : `<span class="eti no">${esc(p.estado)}</span>`)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="vacio">Sin pagos.</p>'}
-     <h3 style="font-size:.9rem;color:var(--c);margin:16px 0 6px">Sus datos</h3>
+     ${esDuena() ? `<h3 style="font-size:.9rem;color:var(--c);margin:16px 0 6px">Sus datos</h3>
      <p class="vacio" style="margin:0 0 8px">Si pide una copia de lo que guardáis de ella, o que la borréis, se hace desde aquí.</p>
      <div class="bar" style="margin:0">
        <a class="btn sm" href="/api/as/${slug}/panel/alumna/datos?id=${id}&${acc()}" download>Descargar sus datos</a>
-       <button class="btn sm del" type="button" id="borrarAl">Borrar sus datos</button></div>`;
+       <button class="btn sm del" type="button" id="borrarAl">Borrar sus datos</button></div>` : ""}`;
   $("d-alum").showModal();
   // Borrar a una alumna a petición suya: se enseña exactamente qué se va y qué se
   // queda (las facturas emitidas, que la ley obliga a guardar) antes de tocar nada.
-  $("borrarAl").onclick = async () => {
+  if ($("borrarAl")) $("borrarAl").onclick = async () => {
     try { await api("panel/alumna/borrar", { id }); }
     catch (er) {
       if (!er.datos || !er.datos.confirmar) return alert(er.message);
@@ -1053,7 +1056,7 @@ async function verPagos() {
   $("vPagos").innerHTML =
     `<div class="stats"><div class="st"><b>${eur(d.total)}</b><span>desde el ${corto(d.desde)}</span></div>
       <div class="st"><b>${d.n}</b><span>cobros</span></div></div>
-     <div class="bar"><a class="btn" href="/api/as/${slug}/panel/exportar?que=pagos&${acc()}" download>Exportar CSV</a></div>` +
+     ${esDuena() ? `<div class="bar"><a class="btn" href="/api/as/${slug}/panel/exportar?que=pagos&${acc()}" download>Exportar CSV</a></div>` : ""}` +
     (d.pagos.length ? `<div class="tt-w"><table class="tt"><thead><tr><th>Fecha</th><th>Alumna</th><th>Concepto</th><th>Importe</th><th>Forma</th><th>Estado</th></tr></thead><tbody>
        ${d.pagos.map((p) => `<tr><td>${corto(p.fecha)}</td><td>${esc(p.alumna || "—")}</td><td>${esc(p.concepto)}</td><td>${eur(p.importe)}</td><td>${esc(p.metodo)}</td><td>${p.estado === "pagado" ? '<span class="eti ok">pagado</span>' : `<span class="eti no">${esc(p.estado)}</span>`}</td></tr>`).join("")}
        </tbody></table></div>` : '<p class="vacio">Todavía no hay cobros.</p>');
