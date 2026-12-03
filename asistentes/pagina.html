@@ -36,6 +36,9 @@ h1{font-size:1.65rem;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
 .svc{list-style:none;margin:0;padding:0}
 .svc li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--ln)}
 .svc li:first-child{border-top:0}.svc small{color:var(--mu);white-space:nowrap}
+/* Móvil: con precios largos ("bono embarazo desde 40 € · suelta 18 €") el nowrap
+   estiraba la fila y la página entera se movía de lado. Aquí el precio envuelve. */
+@media (max-width:560px){.svc li{flex-wrap:wrap;gap:2px 12px}.svc small{white-space:normal}}
 .ico{width:18px;height:18px;flex:none;color:var(--c)}
 form.anular{display:grid;gap:10px;margin-top:12px}
 input{width:100%;min-height:48px;padding:.6rem .9rem;border-radius:12px;border:1px solid var(--ln);background:#0f0f10;color:var(--tx);font:inherit;font-size:1rem}

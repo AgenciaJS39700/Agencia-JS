@@ -164,7 +164,9 @@ const CACHE_EXT = [
   [/\.webmanifest(\?|$)/, "public, max-age=86400"],
 ];
 // Páginas autocontenidas (solo cargan cosas de este dominio): política estricta
-const CSP_APP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+// (incluye el medidor de Cloudflare: la política anterior lo bloqueaba y el panel y la
+//  página de citas no contaban visitas; es el mismo script que ya carga la portada)
+const CSP_APP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://static.cloudflareinsights.com; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 // Portada: lista cerrada de orígenes. Solo carga lo propio más la medición de Cloudflare y
 // Metricool, así que un script inyectado desde fuera no llega a ejecutarse. Sigue haciendo falta
 // 'unsafe-inline' porque la página lleva su JS y su CSS dentro del HTML (los minifica build.py).
