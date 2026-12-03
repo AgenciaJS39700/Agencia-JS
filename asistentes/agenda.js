@@ -153,7 +153,12 @@ async function quienEs(env, cfg, usuario, clave, roles) {
 }
 
 /** Partes del panel que solo ve quien gestiona el estudio, no recepción. */
-const SOLO_DUENA = (ruta) => ruta.startsWith("panel/factura") || ruta === "panel/equipo" || ruta === "panel/stats" || ruta === "panel/horas";
+// Recepción no entra aquí. Además de la facturación, las estadísticas y las horas del equipo
+// (nómina), quedan fuera las tres puertas traseras que daban lo mismo por otro lado:
+// exportar se baja la lista entera de alumnas y de pagos en CSV, los datos de una alumna son
+// su historial completo (entrega RGPD) y el borrado no tiene vuelta atrás.
+const SOLO_DUENA = (ruta) => ruta.startsWith("panel/factura") || ruta === "panel/equipo" || ruta === "panel/stats" || ruta === "panel/horas"
+  || ruta === "panel/exportar" || ruta === "panel/alumna/borrar" || ruta === "panel/alumna/datos";
 
 /** Deja constancia del último acceso, sin hacer esperar a quien entra. */
 function visto(env, cfg, nombre, ctx) {
