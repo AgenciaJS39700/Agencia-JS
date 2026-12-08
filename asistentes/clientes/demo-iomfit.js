@@ -139,11 +139,14 @@ export default {
     pedirEmail: true,
     cancelarHoras: 4,       // hasta 4 h antes se puede anular sola y la plaza se libera
   },
-  // Datos para la factura. CAMBIAR por los fiscales reales del estudio antes de cobrar de verdad.
+  // Datos fiscales reales, confirmados por la clienta el 8/12/2026.
+  // Falta UNA cosa antes de cobrar de verdad: que su asesoría confirme la
+  // exención de IVA, y si vale también para la formación de profesoras, que no
+  // es lo mismo que una clase. Las facturas ya emitidas no se tocan si cambia.
   factura: {
     serie: "F",
-    nombre: "IOMFIT Yoga & Pilates Studio (datos de ejemplo)",
-    nif: "B00000000",
+    nombre: "Adriana Eslava",
+    nif: "77959661B",
     direccion: "Avda. José Ribera 11, 29010 Málaga",
     iva: 0,
     exento: "Operación exenta de IVA por el artículo 20.Uno.13.º de la Ley 37/1992 (servicios deportivos). Confírmalo con tu asesoría.",
@@ -151,7 +154,10 @@ export default {
   // A dónde se manda el resumen mensual de facturación desde el panel.
   // Se puede cambiar sobre la marcha en el propio envío.
   gestoria: { nombre: "Asesoría", email: "agencia39700@gmail.com" },
-  avisos: { email: "agencia39700@gmail.com", whatsapp: "", whatsappCliente: false },
+  // Dónde quiere ella que lleguen los avisos de reserva, anulación y venta
+  // (correo del 8/12/2026). No es el correo público del estudio a propósito:
+  // ese lo lee todo el mundo y estos los mira Adriana.
+  avisos: { email: "iomfityogaformacion@gmail.com", whatsapp: "", whatsappCliente: false },
   // Acceso de profesores: cada uno ve solo SUS clases y pasa lista. El nombre
   // tiene que coincidir con el de las sesiones del horario.
   // Adriana no está aquí: entra como responsable del estudio y desde el panel ve
