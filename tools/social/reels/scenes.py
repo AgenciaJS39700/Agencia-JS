@@ -81,30 +81,36 @@ WRAP = lambda lab, big, sub, extra='': S(PILL('Tu año 2026 · versión negocio 
 DOOR = lambda n, tip, sub: S(f'<div class="pill" style="color:#fca5a5;background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.5)">Casilla {n} 🎁</div>'
        f'<div class="counter" style="color:#e8c766;font-size:260px">{n}</div><div class="fact" style="font-size:80px;margin-top:30px">{tip}</div><p>{sub}</p>')
 
-LENS = lambda blur, label, sub: S(f'<div class="pill" style="color:#c4b5fd;background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.5)">{label}</div>'
-       f'<div style="filter:blur({blur}px)">{SEARCH}</div><p>{sub}</p>', '' if blur == 0 else 'or')
-GIFT = lambda emo, sector, gift, why: S(PILL('Su regalo de Navidad 🎁','#fca5a5','rgba(239,68,68,.12)','rgba(239,68,68,.5)')
-       + f'<div class="react" style="margin-top:0">{emo}</div><div class="lab" style="margin-top:40px">{sector}</div><div class="fact" style="font-size:86px">{gift}</div><p>{why}</p>')
+RED = lambda t: PILL(t,'#fca5a5','rgba(239,68,68,.12)','rgba(239,68,68,.5)')
+BASKET = lambda n, emo, item, why, got: S(RED(f'Brr basket · versión negocio 🧺') +
+       f'<div style="display:flex;align-items:center;gap:40px"><div class="react" style="margin-top:0">{emo}</div><div class="counter" style="font-size:160px;color:#e8c766">+{n}</div></div>'
+       f'<div class="fact" style="font-size:86px;margin-top:40px">{item}</div><p>{why}</p>'
+       '<div style="margin-top:70px;display:flex;gap:22px;font-size:90px">' + ''.join(f'<span style="opacity:{1 if i < n else .18}">{e}</span>' for i, e in enumerate(got)) + '</div>')
+BK = ['🌐','📍','💬','📲','🎬']
+DECIMO = lambda n, numero, q, sub: S('<div style="background:linear-gradient(135deg,#f6ecd0,#e9d8a6);border-radius:36px;padding:56px 54px;color:#3b2f12;box-shadow:0 30px 80px rgba(0,0,0,.6);border:4px dashed #b8963e">'
+       f'<div style="display:flex;justify-content:space-between;font-size:34px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a6d1f"><span>Número {n}</span><span>Sorteo: tu negocio</span></div>'
+       f'<div style="font-family:Georgia,serif;font-size:124px;font-weight:800;margin:30px 0 10px;letter-spacing:.04em">{numero}</div>'
+       f'<div style="font-size:52px;line-height:1.25;font-weight:700">{q}</div></div><p>{sub}</p>')
 
 REELS = {
- 'reel-2026-12-08-limpio-lente': [
-   S('<div class="pill" style="color:#c4b5fd;background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.5)">Trend 🧽</div><h1>Así ven muchos negocios <span class="g">en internet</span>…</h1><p>Espera, que algo falla con la imagen 👇</p>'),
-   LENS(16, 'Tu negocio en Google 😵‍💫', 'Borroso: sin horario claro, sin fotos, sin web…'),
-   S('<div class="react" style="margin-top:0">🧽</div><h1 style="margin-top:50px">Espera… <span class="g">que limpio la lente</span></h1>', 'or'),
-   LENS(0, 'Ahora sí ✨', 'Horario al día, opiniones a la vista y web a un toque.'),
-   S('<div class="new"><div class="hero"><b>Tu Negocio</b><span>Lo que haces, claro y en una línea</span></div><div class="row"><div class="btn b1">WhatsApp</div><div class="btn b2">Cómo llegar</div></div><div class="info">Horario · Servicios · Precios orientativos</div></div><p>Una web que se entiende en el móvil.</p>'),
-   S('<div class="pill" style="color:#86efac;background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.5)">Para que te vean nítido ✨</div>'
-     + CHECKS(['Web clara y rápida en el móvil', 'Ficha de Google cuidada', 'WhatsApp a un toque', 'Opinar fácil con NFC', 'Vídeos verticales'])),
-   END('¿Tu negocio se ve <span class="g">nítido o borroso</span>?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
+ 'reel-2026-12-15-cesta-navidad': [
+   S(RED('Trend brr basket 🧺') + '<div class="react" style="margin-top:0">🧺</div><h1 style="margin-top:50px">Montamos la cesta de Navidad… <span class="g">de tu negocio</span></h1><p>Objeto a objeto 👇</p>', 'or'),
+   BASKET(1, '🌐', 'Una web clara y rápida', 'Que en el móvil se entienda a la primera qué haces.', BK),
+   BASKET(2, '📍', 'Ficha de Google al día', 'Horario de festivos, fotos reales y opiniones respondidas.', BK),
+   BASKET(3, '💬', 'WhatsApp a un toque', 'Para pedir cita o preguntar sin llamar.', BK),
+   BASKET(4, '📲', 'Tarjeta NFC para opinar', 'Quien quiera dejar su opinión, lo hace en un toque.', BK),
+   BASKET(5, '🎬', 'Vídeos verticales', 'Para que te vean en Reels y TikTok como eres.', BK),
+   S('<div class="react" style="margin-top:0">🎁</div><h1 style="margin-top:50px">Cesta <span class="g">lista</span>.</h1><p>¿Cuál le falta a la tuya?</p>'),
+   END('¿Qué le falta a <span class="g">tu cesta</span>?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
  ],
- 'reel-2026-12-10-regalos-negocio': [
-   S(PILL('Navidad 🎁','#fca5a5','rgba(239,68,68,.12)','rgba(239,68,68,.5)') + '<h1>Si tu negocio pidiera <span class="g">un regalo esta Navidad</span>…</h1><p>Busca el tuyo 👇</p>', 'or'),
-   GIFT('💇‍♀️', 'Peluquería y estética', 'Citas por WhatsApp en un toque', 'Menos llamadas con las manos ocupadas.'),
-   GIFT('🍽️', 'Restaurante', 'Carta QR siempre al día', 'Cambias un precio sin reimprimir nada.'),
-   GIFT('🔧', 'Taller', 'Ficha de Google con fotos reales', 'Para que te encuentren justo cuando te necesitan.'),
-   GIFT('🛍️', 'Tienda', 'Tarjeta NFC de reseñas en el mostrador', 'Para que opinar sea cosa de un toque.'),
-   GIFT('🏋️', 'Gimnasio o academia', 'Web con horarios y precios claros', 'Menos preguntas repetidas por mensaje.'),
-   END('¿Qué regalo pide <span class="g">el tuyo</span>?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
+ 'reel-2026-12-17-loteria': [
+   S(RED('22 de diciembre 🎟️') + '<h1>Todo el país mirando <span class="g">los números</span>…</h1><p>Y los de tu negocio, ¿los has mirado? 👇</p>', 'or'),
+   DECIMO(1, '📞 Tu teléfono', '¿Se puede pulsar desde tu web?', 'Si hay que copiarlo a mano, muchos no llaman.'),
+   DECIMO(2, '🕒 Tu horario', '¿Google tiene el de estas fiestas?', 'El 24 y el 31 todos lo miran antes de salir.'),
+   DECIMO(3, '💬 Tus opiniones', '¿Las respondes?', 'Las buenas y las malas. Quien te lee después lo nota.'),
+   DECIMO(4, '📸 Tus fotos', '¿Son de este año?', 'Fotos reales y recientes generan confianza.'),
+   S('<div class="react" style="margin-top:0">🍀</div><h1 style="margin-top:50px">Estos números <span class="g">no van de suerte</span>.</h1><p>Dependen de ti. Y se arreglan en poco tiempo.</p>'),
+   END('¿Revisamos <span class="g">tus números</span>?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
  ],
 }
 

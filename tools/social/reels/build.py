@@ -1,8 +1,8 @@
 import subprocess, glob, sys
 def run(c): subprocess.run(c, shell=True, check=True)
 SPEC = {
- 'reel-2026-12-08-limpio-lente': ([3.2,3.0,2.6,3.2,3.2,3.8,4.6], 'pop', ['fade','fadewhite','wipeleft','slideup','slideup','fade']),
- 'reel-2026-12-10-regalos-negocio': ([3.4,3.2,3.2,3.2,3.2,3.2,4.6], 'pop', ['fadewhite','slideleft','slideleft','slideleft','slideleft','fade']),
+ 'reel-2026-12-15-cesta-navidad': ([3.2,3.0,3.0,3.0,3.0,3.0,2.8,4.6], 'pop', ['fadewhite','slideup','slideup','slideup','slideup','fade','fade']),
+ 'reel-2026-12-17-loteria': ([3.4,3.4,3.4,3.4,3.4,3.0,4.6], 'pop', ['fade','slideleft','slideleft','slideleft','fadewhite','fade']),
 }
 X=0.35; FPS=30
 for name,(durs,music,trans) in SPEC.items():

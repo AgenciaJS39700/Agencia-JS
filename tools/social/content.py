@@ -1,4 +1,4 @@
-# Contenido de los carruseles 7 – 13 dic 2026 (Agencia JS)
+# Contenido de los carruseles 14 – 20 dic 2026 (Agencia JS)
 def V(n, title, text, tip, label='Truco'):
     return (f'<div class="num">{n}</div><h2>{title}</h2><p>{text}</p>'
             f'<div class="fix"><b>{label}</b><span>{tip}</span></div>', {})
@@ -63,43 +63,55 @@ def TYPE(emoji, name, quote, fix):
     return (f'<div class="emoji">{emoji}</div><h2>{name}</h2><p style="font-size:44px;color:#fafafa">{quote}</p>'
             f'<div class="fix"><b>Solución</b><span>{fix}</span></div>', {})
 
+
+def POLL(q, opts):
+    o = ''.join(f'<div class="opt" style="padding:22px 34px;margin-top:20px;font-size:36px"><b style="width:64px;height:64px">{k}</b><span>{t}</span></div>' for k, t in opts)
+    return (f'<div class="tag" style="margin-bottom:30px">Encuesta rápida 🗳️</div><h1 style="font-size:74px">{q}</h1><div style="margin-top:10px">{o}</div>'
+            f'<p class="small" style="font-size:30px">Responde con la letra en comentarios 👇</p>', {})
+
+def ANS(k, title, tip):
+    return (f'<div class="step">Si has respondido {k}</div><h2>{title}</h2>'
+            f'<div class="fix"><b>Consejo</b><span>{tip}</span></div>', {})
+
 POSTS = [
- ('2026-12-07-ausencia-whatsapp', [
-   ('<div class="tag">Consejo rápido 💬</div><h1>¿Cierras por el puente? <span class="g">Que WhatsApp conteste por ti</span></h1><p style="margin-top:44px">3 mensajes de ausencia listos para copiar en WhatsApp Business. Desliza 👉</p>', {}),
-   BLOCK('Cómo se activa', 'En un minuto', ['Abre WhatsApp Business › Herramientas para la empresa', 'Entra en «Mensaje de ausencia» y actívalo', 'Elige «Horario personalizado» con las fechas del puente']),
-   (TPL('Plantilla 1 · Cerrado por festivo', '¡Hola! Estamos cerrados por el festivo y volvemos el [día] a las [hora]. Déjanos tu mensaje y te contestamos en cuanto abramos 😊'), {}),
-   (TPL('Plantilla 2 · Para pedir cita', '¡Hola! Ahora no podemos contestar. Si quieres cita, dinos qué día y hora te vienen bien y te la confirmamos al volver 📅'), {}),
-   (TPL('Plantilla 3 · Para tiendas', '¡Hola! Hoy estamos cerrados. Tienes horarios y productos en [tu web]. Si nos dices lo que buscas, te lo apartamos al abrir 🎁'), {}),
-   (cta('¿Y si te escriben <span class="g">desde tu web</span>?', 'Ponemos el botón de WhatsApp en tu web para que las consultas te lleguen directas.', 'Escríbenos 👇'), {}),
+ ('2026-12-14-diccionario-web', [
+   ('<div class="tag">Diccionario sin tecnicismos 📖</div><h1>5 palabras de webs <span class="g">explicadas en cristiano</span></h1><p style="margin-top:44px">Para que nadie te hable en chino cuando hagas tu web. Desliza 👉</p>', {}),
+   TERM('Dominio', 'La dirección de tu web. Lo que la gente escribe para encontrarte.', '«tunegocio.com». Se renueva cada año: apunta la fecha.'),
+   TERM('Hosting', 'El «local» donde vive tu web en internet. Sin él, la web no abre.', 'Si el hosting falla, tu web se cae aunque esté bien hecha.'),
+   TERM('Candado (SSL)', 'El candado junto a la dirección. Indica que la conexión es segura.', 'Sin candado, el navegador avisa de «No seguro» y asusta al cliente.'),
+   TERM('SEO local', 'Todo lo que ayuda a que te encuentren cuando buscan lo tuyo cerca.', 'Ficha de Google cuidada, web clara y opiniones respondidas.'),
+   TERM('Responsive', 'Que la web se adapta y se lee bien en el móvil, sin hacer zoom.', 'Abre tu web en el móvil: si tienes que pellizcar la pantalla, no lo es.'),
+   (cta('¿Alguna palabra <span class="g">más</span> que te suene a chino?', 'Pregúntanos en comentarios y te la explicamos sin tecnicismos.', 'Pregunta 👇'), {}),
  ]),
- ('2026-12-09-textos-web', [
-   ('<div class="tag">Así no / Así sí ✍️</div><h1>4 frases de tu web <span class="g">que no te traen clientes</span></h1><p style="margin-top:44px">Y cómo cambiarlas para que te escriban. Desliza 👉</p>', {}),
-   SINO(1, 'La presentación', '«Somos una empresa líder con años de experiencia»', '«Arreglamos tu móvil en el día, con presupuesto antes de empezar»'),
-   SINO(2, 'El botón', '«Enviar»', '«Pedir cita por WhatsApp»'),
-   SINO(3, 'Los precios', '«Consúltanos»', '«Desde [precio]. Te confirmamos el importe exacto antes»'),
-   SINO(4, 'El cierre', '«Para más información, contacte con nosotros»', '«¿Te va bien mañana? Escríbenos y te decimos qué hueco hay»'),
-   (cta('¿Te reescribimos <span class="g">la portada</span>?', 'Te decimos gratis qué frases cambiar en tu web para que se entienda a la primera.', 'Escríbenos 👇'), {}),
+ ('2026-12-16-checklist-fin-de-ano', [
+   ('<div class="tag">Checklist de fin de año ✅</div><h1>Antes del 31, <span class="g">revisa esto</span> en tu negocio</h1><p style="margin-top:44px">7 cosas rápidas para empezar 2027 sin sustos. Guárdalo 🔖</p>', {}),
+   BLOCK('En Google', 'Tu ficha', ['Horario especial de festivos (24, 25, 31 y 1)', 'Fotos de este año, no de hace cinco', 'Opiniones pendientes de responder']),
+   BLOCK('En tu web', 'Lo que ve el cliente', ['Precios y servicios actualizados para 2027', 'Teléfono y WhatsApp que se pulsan desde el móvil']),
+   BLOCK('Por dentro', 'Lo que no se ve', ['¿Cuándo caduca tu dominio? Mira la fecha de renovación', 'Copia de seguridad de la web, de las fotos y de los datos de clientes']),
+   (cta('¿Cuántas <span class="g">has marcado</span>?', 'Si te faltan varias, te ayudamos a dejarlo todo listo antes de Reyes.', 'Escríbenos 👇'), {}),
  ]),
- ('2026-12-11-velocidad-web', [
-   ('<div class="tag">Prueba de 30 segundos ⚡</div><h1>¿Tu web carga rápido <span class="g">en el móvil</span>?</h1><p style="margin-top:44px">Compruébalo gratis con una herramienta de Google. Desliza 👉</p>', {}),
-   BLOCK('Paso 1', 'Haz la prueba', ['Entra en PageSpeed Insights (gratis, de Google)', 'Pega la dirección de tu web y pulsa «Analizar»', 'Mira la pestaña «Móvil», no la de ordenador']),
-   BLOCK('Paso 2', 'Qué mirar', ['La nota de «Rendimiento», de 0 a 100', 'Verde: vas bien. Naranja o rojo: hay margen de mejora', 'Las sugerencias de abajo dicen qué pesa más']),
-   BLOCK('Paso 3', 'Los arreglos más típicos', ['Fotos demasiado pesadas: redúcelas antes de subirlas', 'Plugins o añadidos que ya no usas', 'Vídeos que se cargan solos nada más entrar']),
-   (cta('¿Te sale en rojo? <span class="g">Lo miramos contigo</span>', 'Te explicamos gratis qué frena tu web y cómo arreglarlo.', 'Escríbenos 👇'), {}),
+ ('2026-12-18-encuesta-clientes', [
+   POLL('¿Por dónde te llegan <span class="g">más clientes</span>?', [('A', 'Boca a boca'), ('B', 'Me buscan en Google o Google Maps'), ('C', 'Por Instagram, TikTok o Facebook'), ('D', 'Pasan por delante y entran')]),
+   ANS('A', 'Boca a boca', 'Pónselo fácil a quien te recomienda: un enlace corto a tu web o a tu WhatsApp que pueda reenviar.'),
+   ANS('B', 'Google o Maps', 'Cuida la ficha: horario al día, fotos reales y responder a todas las opiniones.'),
+   ANS('C', 'Redes sociales', 'Pon en la bio qué haces y un enlace a tu web o WhatsApp. Que no tengan que preguntar.'),
+   ANS('D', 'Pasan por delante', 'Que el escaparate lleve a algo: un QR a tu carta o catálogo, o a tu ficha de Google.'),
+   (cta('¿Cuál es <span class="g">la tuya</span>?', 'Responde A, B, C o D en comentarios y te damos una idea para tu caso.', 'Comenta 👇'), {}),
  ]),
- ('2026-12-12-clientes-diciembre', [
-   ('<div class="tag">Diciembre en tu negocio 😅</div><h1>Los 4 clientes que <span class="g">seguro que te han escrito</span></h1><p style="margin-top:44px">¿Con cuál te identificas? Desliza 👉</p>', {}),
-   TYPE('🌙', 'El de las 23:00', '«¿Tenéis hueco mañana a primera hora?»', 'Mensaje de ausencia y reserva desde tu web.'),
-   TYPE('🏃', 'El de última hora', '«¿Abrís el 24 por la tarde?»', 'Horario de festivos en Google y en tu web.'),
-   TYPE('📍', 'El del «abierto ahora»', 'Te busca en Google Maps con prisa… y elige al que sale con horario.', 'Ficha de Google con horario y fotos al día.'),
-   TYPE('💸', 'El del «precio por privado»', '«Hola, ¿cuánto cuesta?» (por quinta vez esta semana)', 'Precios orientativos en tu web.'),
-   (cta('¿Cuál te escribe <span class="g">más</span>?', 'Cuéntanoslo en comentarios. Te decimos cómo ahorrarte ese mensaje.', 'Comenta 👇'), {}),
+ ('2026-12-19-regalo-ultima-hora', [
+   ('<div class="tag">Último finde antes de Navidad 🎄</div><h1>Tus clientes buscan <span class="g">regalo de última hora</span></h1><p style="margin-top:44px">4 ideas para que te elijan a ti. Desliza 👉</p>', {}),
+   V(1, 'Tarjeta o bono regalo', 'Un servicio o un importe para regalar. Sirve para casi cualquier negocio.', 'Anúncialo en tu web, en Google y en el mostrador.', 'Idea'),
+   V(2, 'Horario de estos días, a la vista', 'Quien compra a última hora mira primero si estás abierto.', 'Ponlo en tu ficha de Google como horario especial.', 'Idea'),
+   V(3, 'Reserva por WhatsApp', '«¿Me lo guardas y lo recojo mañana?»', 'Un botón de WhatsApp en tu web hace ese mensaje en un toque.', 'Idea'),
+   V(4, 'Enséñalo envuelto', 'Una foto o un vídeo corto del regalo listo ayuda a decidir.', 'Súbelo a tus redes y a tu ficha de Google.', 'Idea'),
+   (cta('¿Vendes <span class="g">tarjetas regalo</span>?', 'Cuéntanos tu negocio y te decimos cómo ofrecerlas en tu web.', 'Escríbenos 👇'), {}),
  ]),
- ('2026-12-13-busca-como-cliente', [
-   ('<div class="tag">Reto de domingo 🔍</div><h1>Busca «tu servicio cerca de mí» <span class="g">como si fueras cliente</span></h1><p style="margin-top:44px">Fíjate en estas 6 cosas. ¿Te elegirías a ti?</p>', {}),
-   BLOCK('En 3 segundos', 'Lo primero que ve', ['¿Sales en el mapa o hay que bajar mucho?', '¿Tus fotos son recientes y reales?']),
-   BLOCK('Antes de decidir', 'Lo que da confianza', ['¿El horario está actualizado?', '¿Respondes a las opiniones, buenas y malas?']),
-   BLOCK('Para contactar', 'Lo que le hace escribirte', ['¿Hay web con servicios y precios claros?', '¿Puede escribirte por WhatsApp en un toque?']),
-   (cta('¿Te elegirías <span class="g">a ti</span>?', 'Dinos qué has visto y te ayudamos a mejorarlo, gratis.', 'Comenta 👇'), {}),
+ ('2026-12-20-mitos-resenas', [
+   ('<div class="tag">Mitos y realidades 🕵️</div><h1>4 mitos sobre <span class="g">las opiniones de Google</span></h1><p style="margin-top:44px">¿Cuántos te creías? Desliza 👉</p>', {}),
+   MYTH('«Pedir una opinión queda mal»', 'Pedirla con naturalidad y sin presión es normal. Mucha gente opina si se lo pones fácil.'),
+   MYTH('«Las malas opiniones, mejor ignorarlas»', 'Responder con educación y dando una solución dice mucho de tu negocio a quien lo lee después.'),
+   MYTH('«Comprar opiniones es un atajo»', 'Las opiniones falsas van contra las normas de Google y te juegas la ficha. No merece la pena.'),
+   MYTH('«Con una tarjeta NFC llueven 5 estrellas»', 'La tarjeta solo hace que opinar sea un toque. Cada cliente opina lo que quiere: lo que cuenta es tu servicio.'),
+   (cta('¿Cuál te <span class="g">creías</span>?', 'Te ayudamos a pedir opiniones de forma honesta y sencilla.', 'Comenta 👇'), {}),
  ]),
 ]
