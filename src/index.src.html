@@ -541,6 +541,15 @@ body.n3{margin:0;background:var(--n-bg);color:var(--n-tx);font-family:Inter,ui-s
 .n-pick li.c{border-color:var(--n-ok)}.n-pick li.c strong{color:var(--n-ok2)}
 .n-pick li.v{border-color:var(--n-acc2)}.n-pick li.v strong{color:var(--n-acc3)}
 .n-pick .n-ctas{justify-content:flex-start;margin:0}
+/* Auditoría gratuita (banda propia) */
+.au{background:var(--n-card);border:1px solid var(--n-line);border-radius:28px;padding:48px 32px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.au-k{display:inline-flex;align-items:center;gap:8px;margin:0;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--n-ok);background:color-mix(in srgb,var(--n-ok) 14%,transparent)}
+.au-k:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.au h2{margin:0}
+.au .n-lead{max-width:52ch;margin:0}
+.au .n-ctas{margin-top:10px}
+.au-n{margin:0;font-size:13px;color:var(--n-dim)}
+@media(max-width:767px){.au{padding:36px 22px;border-radius:24px}}
 
 /* Tarjetas genéricas (servicios y demos) */
 .n-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
@@ -840,7 +849,7 @@ requestAnimationFrame(fr)})(t0);
 </article>
 </div>
 
-<div class="n-pick reveal" id="auditoria">
+<div class="n-pick reveal">
 <div class="n-pick-h"><strong>¿Cuál necesitas?</strong><span>Todas las citas van a la misma agenda y a tu panel. Nunca se juntan dos.</span></div>
 <ul>
 <li class="c"><span>¿Tus clientes reservan por internet?</span><strong>Chat</strong></li>
@@ -848,7 +857,6 @@ requestAnimationFrame(fr)})(t0);
 <li><span>¿Las dos cosas?</span><strong>Chat + voz, una sola agenda</strong></li>
 </ul>
 <div class="n-ctas">
-<a href="https://wa.me/34688933308" data-quiz data-wa="Hola, quiero la auditoría gratuita de mi ficha de Google y mi web" target="_blank" rel="noopener" class="n-btn" data-cta="auditoria_asistentes">Pedir auditoría gratis</a>
 <a href="https://wa.me/34688933308" data-wa="Hola, quiero un asistente para mi negocio" target="_blank" rel="noopener" class="n-link" data-cta="whatsapp_asistentes">Escríbenos por WhatsApp ›</a>
 </div>
 </div>
@@ -1049,6 +1057,23 @@ requestAnimationFrame(fr)})(t0);
 </section>
 
 <!-- 6. PREGUNTAS FRECUENTES -->
+<!-- Auditoría gratuita. Único sitio de la página desde el que se pide: antes era
+     un botón secundario dentro del comparador «¿Cuál necesitas?», donde no se veía.
+     Va detrás de los precios, que es donde aparece la duda de por dónde empezar,
+     y justo delante de la pregunta frecuente que explica en qué consiste. -->
+<section id="auditoria" class="n-sec" aria-labelledby="au-t">
+<div class="n-wrap">
+<div class="au reveal">
+<p class="au-k">Gratis y sin compromiso</p>
+<h2 id="au-t" class="n-h2">¿No sabes por dónde empezar?</h2>
+<p class="n-lead">Revisamos tu ficha de Google, tu web y tus redes, y te contamos qué cambiaríamos para que te encuentren más clientes en tu zona. Son cinco preguntas rápidas.</p>
+<div class="n-ctas">
+<a href="https://wa.me/34688933308" data-quiz data-wa="Hola, quiero la auditoría gratuita de mi ficha de Google y mi web" target="_blank" rel="noopener" class="n-btn" data-cta="auditoria">Pedir auditoría gratis</a>
+</div>
+<p class="au-n">Te la enviamos por WhatsApp o por correo. No te compromete a nada.</p>
+</div>
+</div>
+</section>
 <section id="faq" class="n-sec" aria-labelledby="faq-t">
 <div class="n-wrap n-faq" style="display:flex;flex-direction:column;gap:28px">
 <h2 id="faq-t" class="n-h2" style="text-align:center">Preguntas frecuentes</h2>
