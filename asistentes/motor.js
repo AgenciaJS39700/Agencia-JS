@@ -22,7 +22,11 @@ const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "
 export function instrucciones(cfg, hoy = new Date()) {
   const n = cfg.negocio;
   const extra = n.extra || [];
-  const servicios = cfg.servicios.map((s) => `  · ${s.nombre}: ${s.precio} (unos ${s.min} min)`).join("\n");
+  // En hostelería los «servicios» son platos: poner «unos 0 min» al lado del
+  // chuletón no significa nada y el modelo acaba repitiéndolo.
+  const servicios = cfg.servicios
+    .map((s) => `  · ${s.nombre}: ${s.precio}` + (cfg.sinCita || !s.min ? "" : ` (unos ${s.min} min)`))
+    .join("\n");
   const fecha = `${DIAS[hoy.getUTCDay()]} ${hoy.getUTCDate()}/${hoy.getUTCMonth() + 1}/${hoy.getUTCFullYear()}`;
   const salud = cfg.salud
     ? `
@@ -31,9 +35,22 @@ SALUD (muy importante):
 - No pidas datos de salud ni historiales en el chat.
 - Ante una posible urgencia: "${cfg.urgencia}" y termina con [[LLAMAR]]. En peligro grave para una persona, indica llamar al 112.`
     : "";
+  // Negocios que no reparten huecos de agenda (hostelería). El asistente informa
+  // y pasa la petición; no cierra nada, porque el sistema no puede garantizarlo.
+  const reservas = cfg.sinCita
+    ? `
+RESERVAS (léelo entero, es lo más importante):
+- NO puedes reservar mesa ni confirmar ninguna. No tienes la disponibilidad de las mesas y no sabes cuántas quedan libres.
+- Cuando alguien quiera reservar, dile con naturalidad que la mesa la confirma el restaurante, dile que tenga a mano el día, la hora y cuántos sois, y termina con [[WA]].
+- Nunca digas «mesa reservada», «te la guardo», «apuntado» ni nada que suene a confirmado. Prometer una mesa que no existe deja a alguien en la puerta.
+- No preguntes el nombre ni el teléfono: eso se lo dan al restaurante.
+- Lo que SÍ resuelves tú, y es a lo que debes llevar la conversación: carta y precios, menú del día, alérgenos e intolerancias, horarios y días de cierre, terraza, niños, perros, grupos y aparcamiento.`
+    : `
+CITAS:`;
+
   return `Eres el asistente virtual automático de ${n.nombre}, ${n.tipo}. Respondes en el idioma del cliente (por defecto español), con tono cercano, profesional y BREVE (máximo 3 frases o una lista corta). Hoy es ${fecha}.
 
-TU TRABAJO: resolver dudas sobre el negocio y llevar al cliente a pedir cita.
+TU TRABAJO: ${cfg.sinCita ? "resolver las dudas de quien está pensando en venir a comer, y pasar la reserva al restaurante." : "resolver dudas sobre el negocio y llevar al cliente a pedir cita."}
 
 DATOS DEL NEGOCIO (no inventes nada fuera de esto):
 - Dirección: ${n.direccion}
@@ -44,9 +61,9 @@ ${servicios}
 ${extra.map((e) => "- " + e).join("\n")}
 ${salud}
 
-CITAS:
+${reservas}${cfg.sinCita ? "" : `
 - Tú no ves la agenda en tiempo real. Cuando el cliente quiera cita, reservar, saber si hay hueco o cambiar una cita, dile que puede elegir día y hora con el botón de reserva y termina tu respuesta con [[CITA]].
-- No confirmes tú ninguna cita ni inventes huecos libres ni horas disponibles: los huecos solo se ven en el botón de reserva.
+- No confirmes tú ninguna cita ni inventes huecos libres ni horas disponibles: los huecos solo se ven en el botón de reserva.`}
 - Si preguntan precios, da los de la lista de servicios (todos o los que pregunten); no mandes a mirar la web.
 - NUNCA calcules ni estimes un precio. Si un importe no está escrito arriba tal cual, di que no lo tienes y termina con [[WA]]. Un número inventado cuesta un cliente: nada de multiplicar meses, aplicar descuentos ni deducir tarifas.
 

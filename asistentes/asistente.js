@@ -36,6 +36,7 @@ export const ICONOS = {
   activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
   paw: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
   car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+  flame: '<path d="M12 2c0 3-3 4.5-3 8a3 3 0 0 0 6 0c0-1.2-.5-2-1-2.8 2.6 1.3 4 3.7 4 6.3a6 6 0 0 1-12 0c0-4.6 3.5-6.5 6-11.5z"/>',
   cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   x: '<path d="M18 6 6 18M6 6l12 12"/>',
   send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
@@ -316,21 +317,22 @@ export function abrirAsistente(id, op = {}) {
     } catch (e) {
       t.remove();
       historial.pop();
-      msg("bot", "Ahora mismo no puedo responder a eso. Si quieres, te busco cita directamente.");
-      acciones(["cita"]);
+      msg("bot", cfg.sinCita ? "Ahora mismo no puedo responder a eso. Si quieres, hablas directamente con el restaurante." : "Ahora mismo no puedo responder a eso. Si quieres, te busco cita directamente.");
+      acciones([cfg.sinCita ? "wa" : "cita"]);
     } finally { ocupado = false; send.disabled = false; }
   }
   function acciones(a) {
     if (!a.length) return;
     const o = opciones();
-    if (a.includes("cita")) boton(o, svg("cal", 18) + " Elegir día y hora", () => { bloquear(o); empezarCita(); }, true);
+    // Sin agenda que repartir no hay día ni hora que elegir: el botón manda al negocio.
+    if (a.includes("cita") && !cfg.sinCita) boton(o, svg("cal", 18) + " Elegir día y hora", () => { bloquear(o); empezarCita(); }, true);
     if (a.includes("llamar")) o.appendChild(h("span", "as-b", "Teléfono: " + cfg.negocio.telefono));
     if (a.includes("wa")) contacto(o);
     if (!o.children.length) o.remove();
   }
 
   bar.addEventListener("submit", (e) => { e.preventDefault(); const v = input.value; input.value = ""; preguntar(v); });
-  const pedir = h("button", "as-chip", "📅 Pedir cita"); pedir.type = "button"; pedir.addEventListener("click", () => empezarCita()); chips.appendChild(pedir);
+  if (!cfg.sinCita) { const pedir = h("button", "as-chip", "📅 Pedir cita"); pedir.type = "button"; pedir.addEventListener("click", () => empezarCita()); chips.appendChild(pedir); }
   (cfg.chips || []).forEach((c) => { const b = h("button", "as-chip", c); b.type = "button"; b.addEventListener("click", () => preguntar(c)); chips.appendChild(b); });
 
   function cerrar() { dlg.close(); }
@@ -340,7 +342,8 @@ export function abrirAsistente(id, op = {}) {
 
   msg("bot", cfg.saludo);
   const o = opciones();
-  boton(o, svg("cal", 18) + " Pedir cita", () => { bloquear(o); empezarCita(); }, true);
+  if (cfg.sinCita) boton(o, "Quiero reservar mesa", () => { bloquear(o); preguntar("Quiero reservar una mesa"); }, true);
+  else boton(o, svg("cal", 18) + " Pedir cita", () => { bloquear(o); empezarCita(); }, true);
   boton(o, "Tengo una duda", () => { bloquear(o); input.focus(); });
   dlg.showModal();
   if (window.matchMedia("(min-width:640px)").matches) input.focus(); else x.focus();

@@ -198,6 +198,54 @@ export const SECTORES = {
     chips: ["¿Cuánto cuesta cambiar el aceite?", "¿Tenéis coche de sustitución?", "Se me ha encendido un testigo", "¿Hacéis pre-ITV?"],
     saludo: "¡Hola! Soy el asistente de Taller Motor Norte. Te doy cita o te oriento sobre revisiones, ITV y precios.",
   },
+
+  // Hostelería. Es el único sector que va con `sinCita`, y conviene entender por qué.
+  //
+  // El motor reparte HUECOS de agenda: un servicio dura X minutos y lo ocupa una
+  // persona. Una mesa no funciona así. Depende de cuántos sois, de cuántas mesas
+  // quedan de ese tamaño y de si la anterior ya ha pedido el postre. El motor no
+  // sabe nada de eso, y las reglas le prohíben además pedir el teléfono por el chat.
+  //
+  // Así que este asistente NO cierra mesas: resuelve lo que la gente pregunta de
+  // verdad antes de venir (carta, precios, alérgenos, horarios, aparcamiento,
+  // grupos) y pasa la reserva al restaurante. Prometer una mesa que el sistema no
+  // puede garantizar sería vender humo y acabaría en un cliente plantado en la puerta.
+  restaurante: {
+    id: "restaurante",
+    sector: "Restaurantes y asadores",
+    icono: "flame",
+    color: "#fb923c",
+    gancho: "Carta, alérgenos y horarios resueltos sin levantar el teléfono en pleno servicio.",
+    sinCita: true,
+    negocio: {
+      nombre: "Asador El Roble",
+      tipo: "asador de carne y pescado a la brasa",
+      direccion: "Plaza del Olmo 4 (dirección de ejemplo)",
+      telefono: "600 000 007 (número de ejemplo)",
+      horarioTexto: "De martes a domingo, comidas de 13:00 a 16:00 y cenas de 20:30 a 23:30. Los lunes cerramos, salvo festivos.",
+      horario: { 2: [["13:00", "16:00"], ["20:30", "23:30"]], 3: [["13:00", "16:00"], ["20:30", "23:30"]], 4: [["13:00", "16:00"], ["20:30", "23:30"]], 5: [["13:00", "16:00"], ["20:30", "23:30"]], 6: [["13:00", "16:00"], ["20:30", "23:30"]], 0: [["13:00", "16:00"]] },
+      extra: [
+        "Menú del día de martes a viernes al mediodía: 17 €, con primero, segundo, postre y bebida.",
+        "La carta cambia cada temporada; el chuletón y el pescado del día son fijos todo el año.",
+        "Tenemos terraza cubierta y con calefacción, y es la zona donde se puede estar con perro.",
+        "Carta de alérgenos por escrito en el restaurante: avisa al reservar y te preparamos el plato adaptado.",
+        "Para grupos de más de 10 personas trabajamos con menú cerrado y hay que avisar con 48 horas.",
+        "Hay tronas y medias raciones para niños.",
+        "Aparcamiento público gratuito en la misma plaza.",
+      ],
+    },
+    // Aquí `servicios` es la CARTA, no una lista de citas: sin el flujo de reserva,
+    // el motor solo la usa para dar precios cuando se los preguntan.
+    servicios: [
+      { id: "menu", nombre: "Menú del día (mediodía, de martes a viernes)", min: 0, precio: "17 €" },
+      { id: "chuleton", nombre: "Chuletón de vaca madurada (para dos)", min: 0, precio: "58 €" },
+      { id: "pescado", nombre: "Pescado del día a la brasa", min: 0, precio: "según mercado" },
+      { id: "verduras", nombre: "Parrillada de verduras de temporada", min: 0, precio: "14 €" },
+      { id: "menugrupo", nombre: "Menú de grupo (más de 10 personas)", min: 0, precio: "32 € por persona" },
+    ],
+    chips: ["¿Tenéis menú del día?", "Soy celíaco, ¿tenéis opciones?", "¿Se puede ir con niños?", "¿Hay terraza?"],
+    saludo: "¡Hola! Soy el asistente del Asador El Roble. Te cuento la carta, los horarios y los alérgenos, y te ayudo con la reserva.",
+  },
 };
 
-export const ORDEN = ["dental", "peluqueria", "estetica", "fisio", "veterinaria", "taller"];
+export const ORDEN = ["dental", "peluqueria", "estetica", "fisio", "veterinaria", "taller", "restaurante"];
