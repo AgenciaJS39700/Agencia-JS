@@ -54,7 +54,6 @@
 }
 @media(min-width:768px){.mdots,.mhint{display:none}}
 @media(min-width:768px){.mjump{display:none}}
-.mk-voz[hidden]{display:none!important}
 @media(max-width:767px){
  .mk-ben{display:grid!important;grid-template-columns:1fr 1fr;gap:.5rem!important}
  .mk-ben li{padding:.7rem .75rem!important;gap:.5rem!important;align-items:center!important}
@@ -307,19 +306,6 @@ footer nav[aria-label="Legal"]{row-gap:0}
 @media (prefers-reduced-motion:reduce){.mk:before,.mk:after,.mk-h span,.mk-ben i,.mk-orb,.mk-card:hover:before{animation:none}}
 @media (max-width:640px){.mk-ph{height:470px}.mk-notif{left:-2%;right:-2%}}
 
-/* Recepcionista de voz */
-.mk-voz{position:relative;display:grid;gap:1rem 1.5rem;align-items:center;margin-top:2.4rem;padding:1.4rem;border-radius:1.4rem;background:linear-gradient(135deg,rgba(96,165,250,.14),rgba(168,85,247,.12) 50%,rgba(244,114,182,.12));border:1px solid rgba(255,255,255,.14);overflow:hidden}
-@media (min-width:768px){.mk-voz{grid-template-columns:auto 1fr auto}}
-.mk-voz h3{font-size:1.4rem;font-weight:800;margin-top:.4rem}.mk-voz-t>p:last-child{color:#c4c4cc;font-size:.92rem;margin-top:.3rem;max-width:40rem}
-.mk-voz-orb{position:relative;width:88px;height:88px}
-.mk-voz-orb i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#60a5fa,#a855f7,#f472b6,#e8c766,#60a5fa);filter:blur(.5px);animation:vozSpin 6s linear infinite}
-.mk-voz-orb i:nth-child(2){inset:12%;background:#0b0b12;animation:vozPulse 1.8s ease-in-out infinite}
-.mk-voz-orb i:nth-child(3){inset:30%;background:radial-gradient(circle,#fff,#93c5fd 60%,transparent 70%);animation:vozPulse 1.8s ease-in-out infinite reverse}
-@keyframes vozSpin{to{transform:rotate(360deg)}}@keyframes vozPulse{50%{transform:scale(.88)}}
-.mk-voz-b{min-height:52px;padding:.8rem 1.5rem;border-radius:999px;border:0;font-weight:800;font-size:1rem;color:#0a0a0a;background:linear-gradient(135deg,#f5e3a6,#e8c766 45%,#c99a2e);box-shadow:0 12px 34px -10px rgba(232,199,102,.7);cursor:pointer}
-.mk-voz-b:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.mk-voz-n{grid-column:1/-1;font-size:.75rem;color:#a1a1aa}
-@media (prefers-reduced-motion:reduce){.mk-voz-orb i{animation:none}}
 /* Demos por sector */
 .dm{padding:4.5rem 0 3.5rem;background:#050505}
 .dm-g{display:grid;gap:1rem;margin-top:2.2rem}
@@ -844,7 +830,7 @@ requestAnimationFrame(fr)})(t0);
 <button type="button" class="n-chip" data-asistente="estetica" data-cta="asistente_estetica">Estética</button>
 <button type="button" class="n-chip" data-asistente="fisio" data-cta="asistente_fisio">Fisio</button>
 <button type="button" class="n-chip" data-asistente="veterinaria" data-cta="asistente_veterinaria">Veterinaria</button>
-<button type="button" class="n-chip" data-asistente="taller" data-cta="asistente_taller">Taller</button>
+<button type="button" class="n-chip" data-asistente="restaurante" data-cta="asistente_restaurante">Restaurantes</button>
 </div>
 </div>
 <div class="n-ac-f">
@@ -914,6 +900,80 @@ requestAnimationFrame(fr)})(t0);
 </section>
 
 <!-- 5. PRECIOS -->
+<!-- Pruébalos tú mismo: tres sectores en tarjeta y los otros tres plegados.
+     En móvil reutiliza .mcar (el carrusel nativo del resto de la página) para no
+     apilar tres tarjetas y alargar el scroll. -->
+<style>
+.pb-g{margin-top:40px}
+.pb-c{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;text-align:left;font:inherit;color:var(--n-tx);background:var(--n-card);border:1px solid var(--n-line);border-radius:24px;padding:26px 24px;cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
+.pb-c:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--n-line));background:var(--n-card2);transform:translateY(-2px)}
+.pb-c:focus-visible{outline:3px solid var(--n-acc3);outline-offset:3px}
+.pb-i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.pb-i svg{width:26px;height:26px}
+.pb-c h3{margin:0;font-size:1.25rem;font-weight:700;letter-spacing:-.02em}
+.pb-c p{margin:0;font-size:.95rem;line-height:1.55;color:var(--n-tx2)}
+.pb-go{margin-top:auto;padding-top:10px;font-size:.9rem;font-weight:700;color:var(--c)}
+.pb-mas{margin-top:28px;border-top:1px solid var(--n-line2);padding-top:20px}
+.pb-mas summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:.95rem;font-weight:600;color:var(--n-tx2);list-style:none}
+.pb-mas summary::-webkit-details-marker{display:none}
+.pb-mas summary:focus-visible{outline:3px solid var(--n-acc3);outline-offset:3px;border-radius:8px}
+.pb-mas summary:after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-bottom:3px;transition:transform .2s}
+.pb-mas[open] summary:after{transform:rotate(-135deg);margin-bottom:-3px}
+.pb-otros{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(prefers-reduced-motion:reduce){.pb-c,.pb-mas summary:after{transition:none}.pb-c:hover{transform:none}}
+</style>
+<section id="probar" class="n-sec" aria-labelledby="pb-t">
+<div class="n-wrap">
+<div class="n-center" style="gap:16px">
+<h2 id="pb-t" class="n-h2">Pruébalos tú mismo.</h2>
+<p class="n-lead">Asistentes reales de tres sectores, con negocios de ejemplo. Pregúntales lo que le preguntarías a tu negocio.</p>
+</div>
+<div class="n-grid3 mcar pb-g" data-auto="0" id="pb-g">
+<button type="button" class="pb-c" style="--c:#4ade80" data-asistente="fisio" data-ic="activity" data-cta="probar_fisio"><span class="pb-i" aria-hidden="true"></span><h3>Fisioterapia</h3><p>Valoraciones y sesiones sin interrumpir el tratamiento para coger el teléfono.</p><span class="pb-go" aria-hidden="true">Probar asistente →</span></button>
+<button type="button" class="pb-c" style="--c:#38bdf8" data-asistente="dental" data-ic="tooth" data-cta="probar_dental"><span class="pb-i" aria-hidden="true"></span><h3>Clínicas dentales</h3><p>Primeras visitas, limpiezas y urgencias resueltas a cualquier hora.</p><span class="pb-go" aria-hidden="true">Probar asistente →</span></button>
+<button type="button" class="pb-c" style="--c:#fb923c" data-asistente="restaurante" data-ic="flame" data-cta="probar_restaurante"><span class="pb-i" aria-hidden="true"></span><h3>Restaurantes</h3><p>Carta, alérgenos y horarios contestados sin parar el servicio.</p><span class="pb-go" aria-hidden="true">Probar asistente →</span></button>
+</div>
+<details class="pb-mas">
+<summary>Ver otros sectores</summary>
+<div class="pb-otros">
+<button type="button" class="n-chip" data-asistente="peluqueria" data-cta="probar_peluqueria">Peluquerías</button>
+<button type="button" class="n-chip" data-asistente="estetica" data-cta="probar_estetica">Estética y uñas</button>
+<button type="button" class="n-chip" data-asistente="veterinaria" data-cta="probar_veterinaria">Veterinarias</button>
+</div>
+</details>
+</div>
+</section>
+<script>
+(function () {
+  var mod = null;
+  function cargar() { return mod || (mod = import("/asistentes/asistente.js")); }
+  var sec = document.getElementById("probar");
+  if (!sec) return;
+  // Los iconos sí existen aquí, así que este observador sigue teniendo sentido:
+  // pinta los tres SVG cuando la sección se acerca, y de paso deja el módulo listo.
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      cargar().then(function (m) {
+        sec.querySelectorAll("[data-ic]").forEach(function (b) {
+          var i = b.querySelector(".pb-i");
+          if (i && m.ICONOS[b.dataset.ic]) i.innerHTML = m.svg(b.dataset.ic, 26);
+        });
+      }).catch(function () {});
+    }, { rootMargin: "400px" });
+    io.observe(sec);
+  }
+  sec.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-asistente]");
+    if (!b) return;
+    b.disabled = true;
+    cargar().then(function (m) { m.abrirAsistente(b.dataset.asistente, { demo: true, alCerrar: function () { b.focus(); } }); })
+      .catch(function () { window.open("https://wa.me/34688933308?text=" + encodeURIComponent("Hola, quiero ver la demo del asistente"), "_blank", "noopener"); })
+      .then(function () { b.disabled = false; });
+  });
+})();
+</script>
 <section id="planes" class="n-sec" aria-labelledby="pr-t">
 <div class="n-wrap" style="display:flex;flex-direction:column;gap:32px">
 <div class="n-center" style="gap:16px">
@@ -1216,18 +1276,11 @@ requestAnimationFrame(fr)})(t0);
 <div class="vlb" id="vlb" hidden role="dialog" aria-modal="true" aria-label="Vídeo"><button type="button" class="vlb-x" aria-label="Cerrar">×</button><video controls playsinline preload="none"></video></div>
 <script>
 (function () {
-  var ICONOS = { tooth: 1, scissors: 1, sparkles: 1, activity: 1, paw: 1, car: 1 };
   var mod = null;
   function cargar() { return mod || (mod = import("/asistentes/asistente.js")); }
   var sec = document.getElementById("asistentes");
   if (!sec) return;
-  // Iconos de las tarjetas y precarga del módulo cuando la sección se acerca a la pantalla
-  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    if (!es.some(function (e) { return e.isIntersecting; })) return;
-    io.disconnect();
-    cargar().then(function (m) { sec.querySelectorAll("[data-ic]").forEach(function (s) { if (ICONOS[s.dataset.ic]) s.innerHTML = m.svg(s.dataset.ic, 24); }); }).catch(function () {});
-  }, { rootMargin: "400px" }) : null;
-  if (io) io.observe(sec);
+  // El módulo se descarga al pulsar un sector, no al abrir la portada.
   sec.addEventListener("click", function (e) {
     var b = e.target.closest("[data-asistente]");
     if (!b) return;

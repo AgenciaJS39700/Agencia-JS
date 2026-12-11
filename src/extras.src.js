@@ -224,9 +224,12 @@ function abrirQuiz() {
 if (!dlg && !construirDialogo()) { return false; }
 if (typeof dlg.showModal !== "function") { return false; }
 resp = {};
-pintar(0);
 document.documentElement.style.overflow = "hidden";
+// Abrir ANTES de pintar: pintar() solo mueve el foco a la primera opción si el
+// diálogo ya está abierto. Al revés, showModal() dejaba el foco en la «X» y el
+// primer Enter de quien navega con teclado cerraba el cuestionario.
 dlg.showModal();
+pintar(0);
 if (typeof window.gtag === "function") { window.gtag("event", "quiz_abierto"); }
 return true;
 }

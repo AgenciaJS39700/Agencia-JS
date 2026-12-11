@@ -248,4 +248,4 @@ export const SECTORES = {
   },
 };
 
-export const ORDEN = ["dental", "peluqueria", "estetica", "fisio", "veterinaria", "taller", "restaurante"];
+export const ORDEN = ["dental", "peluqueria", "estetica", "fisio", "veterinaria", "restaurante"];
