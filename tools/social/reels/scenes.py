@@ -92,25 +92,32 @@ DECIMO = lambda n, numero, q, sub: S('<div style="background:linear-gradient(135
        f'<div style="font-family:Georgia,serif;font-size:124px;font-weight:800;margin:30px 0 10px;letter-spacing:.04em">{numero}</div>'
        f'<div style="font-size:52px;line-height:1.25;font-weight:700">{q}</div></div><p>{sub}</p>')
 
+
+GREEN = lambda t: PILL(t,'#86efac','rgba(34,197,94,.12)','rgba(34,197,94,.5)')
+LETTER = lambda n, wish, sub: S(RED(f'Deseo {n} 🎅') +
+       '<div style="background:linear-gradient(180deg,#fbf6ea,#efe4c8);border-radius:36px;padding:60px 56px;color:#3b2f12;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-1.5deg)">'
+       '<div style="font-family:Georgia,serif;font-size:44px;font-style:italic;color:#8a6d1f">Querido Papá Noel, mi negocio es una talla…</div>'
+       f'<div style="font-size:78px;line-height:1.15;font-weight:800;margin-top:34px">{wish}</div></div><p>{sub}</p>')
+BTW = lambda emo, t, sub: S(GREEN('Mientras tanto, tu web btw 💻') +
+       f'<div class="react" style="margin-top:0">{emo}</div><div class="fact" style="font-size:88px;margin-top:40px">{t}</div><p>{sub}</p>')
 REELS = {
- 'reel-2026-12-15-cesta-navidad': [
-   S(RED('Trend brr basket 🧺') + '<div class="react" style="margin-top:0">🧺</div><h1 style="margin-top:50px">Montamos la cesta de Navidad… <span class="g">de tu negocio</span></h1><p>Objeto a objeto 👇</p>', 'or'),
-   BASKET(1, '🌐', 'Una web clara y rápida', 'Que en el móvil se entienda a la primera qué haces.', BK),
-   BASKET(2, '📍', 'Ficha de Google al día', 'Horario de festivos, fotos reales y opiniones respondidas.', BK),
-   BASKET(3, '💬', 'WhatsApp a un toque', 'Para pedir cita o preguntar sin llamar.', BK),
-   BASKET(4, '📲', 'Tarjeta NFC para opinar', 'Quien quiera dejar su opinión, lo hace en un toque.', BK),
-   BASKET(5, '🎬', 'Vídeos verticales', 'Para que te vean en Reels y TikTok como eres.', BK),
-   S('<div class="react" style="margin-top:0">🎁</div><h1 style="margin-top:50px">Cesta <span class="g">lista</span>.</h1><p>¿Cuál le falta a la tuya?</p>'),
-   END('¿Qué le falta a <span class="g">tu cesta</span>?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
+ 'reel-2026-12-22-querido-papa-noel': [
+   S(RED('Trend «Dear Santa» 🎅') + '<div class="react" style="margin-top:0">✉️</div><h1 style="margin-top:50px">Querido Papá Noel, mi negocio es <span class="g">una talla…</span></h1><p>Esta es su carta 👇</p>', 'or'),
+   LETTER(1, '«…agenda llena en enero» 📅', 'Que la cuesta de enero se note menos.'),
+   LETTER(2, '«…que me encuentren en Google» 📍', 'Y que vean mi horario de verdad, no el de 2019.'),
+   LETTER(3, '«…que me escriban por WhatsApp» 💬', 'Sin tener que buscar mi número en tres sitios.'),
+   LETTER(4, '«…una web que se vea bien en el móvil» 📱', 'Sin hacer zoom ni pelearse con los botones.'),
+   S('<div class="react" style="margin-top:0">🎁</div><h1 style="margin-top:50px">Algunos deseos <span class="g">no hace falta pedírselos</span> a Papá Noel.</h1><p>Se pueden trabajar desde ya.</p>'),
+   END('¿Qué pondría <span class="g">tu negocio</span> en su carta?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
  ],
- 'reel-2026-12-17-loteria': [
-   S(RED('22 de diciembre 🎟️') + '<h1>Todo el país mirando <span class="g">los números</span>…</h1><p>Y los de tu negocio, ¿los has mirado? 👇</p>', 'or'),
-   DECIMO(1, '📞 Tu teléfono', '¿Se puede pulsar desde tu web?', 'Si hay que copiarlo a mano, muchos no llaman.'),
-   DECIMO(2, '🕒 Tu horario', '¿Google tiene el de estas fiestas?', 'El 24 y el 31 todos lo miran antes de salir.'),
-   DECIMO(3, '💬 Tus opiniones', '¿Las respondes?', 'Las buenas y las malas. Quien te lee después lo nota.'),
-   DECIMO(4, '📸 Tus fotos', '¿Son de este año?', 'Fotos reales y recientes generan confianza.'),
-   S('<div class="react" style="margin-top:0">🍀</div><h1 style="margin-top:50px">Estos números <span class="g">no van de suerte</span>.</h1><p>Dependen de ti. Y se arreglan en poco tiempo.</p>'),
-   END('¿Revisamos <span class="g">tus números</span>?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
+ 'reel-2026-12-25-mientras-turron': [
+   S(GREEN('25 de diciembre 🎄') + '<div class="react" style="margin-top:0">🍽️</div><h1 style="margin-top:50px">Todos de comida de Navidad, <span class="g">con turrón y sobremesa</span>…</h1><p>Mientras tanto, tu web btw 👇</p>'),
+   BTW('📍', 'Enseñando tu horario de fiestas', 'A quien te busca en Google para mañana.'),
+   BTW('📖', 'Mostrando tu carta o tus servicios', 'Claros y legibles en el móvil, sin PDF.'),
+   BTW('💬', 'Recogiendo mensajes por WhatsApp', 'Para que los respondas cuando vuelvas.'),
+   BTW('⭐', 'Enseñando tus opiniones de Google', 'Para que quien duda lea lo que cuentan otros clientes.'),
+   S('<div class="react" style="margin-top:0">😌</div><h1 style="margin-top:50px">Tú descansas. <span class="g">Tu web, no.</span></h1><p>Feliz Navidad de parte de Agencia JS.</p>'),
+   END('¿Tu web <span class="g">trabaja</span> por ti?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
  ],
 }
 

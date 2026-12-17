@@ -1,4 +1,4 @@
-# Contenido de los carruseles 14 – 20 dic 2026 (Agencia JS)
+# Contenido de los carruseles 21 – 27 dic 2026 (Agencia JS)
 def V(n, title, text, tip, label='Truco'):
     return (f'<div class="num">{n}</div><h2>{title}</h2><p>{text}</p>'
             f'<div class="fix"><b>{label}</b><span>{tip}</span></div>', {})
@@ -53,10 +53,10 @@ def FAQ(q, a):
     return (f'<div class="step">Nos preguntáis</div><h2 style="font-size:68px">{q}</h2>'
             f'<div class="real"><b>Respuesta</b><span>{a}</span></div>', {})
 
-def TPL(title, text):
+def TPL(title, text, head='Mensaje de ausencia · WhatsApp Business'):
     return (f'<div class="step">{title}</div>'
             f'<div style="background:#0b141a;border:2px solid rgba(255,255,255,.1);border-radius:36px;padding:40px;margin-top:10px">'
-            f'<div style="color:#8a8a93;font-size:26px;margin-bottom:22px">Mensaje de ausencia · WhatsApp Business</div>'
+            f'<div style="color:#8a8a93;font-size:26px;margin-bottom:22px">{head}</div>'
             f'<div style="background:#005c4b;color:#fff;border-radius:30px 30px 30px 8px;padding:30px 34px;font-size:36px;line-height:1.4">{text}</div></div>')
 
 def TYPE(emoji, name, quote, fix):
@@ -74,44 +74,43 @@ def ANS(k, title, tip):
             f'<div class="fix"><b>Consejo</b><span>{tip}</span></div>', {})
 
 POSTS = [
- ('2026-12-14-diccionario-web', [
-   ('<div class="tag">Diccionario sin tecnicismos 📖</div><h1>5 palabras de webs <span class="g">explicadas en cristiano</span></h1><p style="margin-top:44px">Para que nadie te hable en chino cuando hagas tu web. Desliza 👉</p>', {}),
-   TERM('Dominio', 'La dirección de tu web. Lo que la gente escribe para encontrarte.', '«tunegocio.com». Se renueva cada año: apunta la fecha.'),
-   TERM('Hosting', 'El «local» donde vive tu web en internet. Sin él, la web no abre.', 'Si el hosting falla, tu web se cae aunque esté bien hecha.'),
-   TERM('Candado (SSL)', 'El candado junto a la dirección. Indica que la conexión es segura.', 'Sin candado, el navegador avisa de «No seguro» y asusta al cliente.'),
-   TERM('SEO local', 'Todo lo que ayuda a que te encuentren cuando buscan lo tuyo cerca.', 'Ficha de Google cuidada, web clara y opiniones respondidas.'),
-   TERM('Responsive', 'Que la web se adapta y se lee bien en el móvil, sin hacer zoom.', 'Abre tu web en el móvil: si tienes que pellizcar la pantalla, no lo es.'),
-   (cta('¿Alguna palabra <span class="g">más</span> que te suene a chino?', 'Pregúntanos en comentarios y te la explicamos sin tecnicismos.', 'Pregunta 👇'), {}),
+ ('2026-12-21-esto-o-esto-web', [
+   ('<div class="tag">¿Esto o esto? 🤔</div><h1>5 decisiones de tu web: <span class="g">¿cuál eliges?</span></h1><p style="margin-top:44px">Elige A o B en cada una y compara con lo que haríamos nosotros. Desliza 👉</p>', {}),
+   ('<div class="step">Decisión 1</div><h2>¿Cómo te contactan?</h2>' + VS('Formulario de contacto', 'Botón de WhatsApp y llamar') + '<div class="fix"><b>Nosotros</b><span>B, y el formulario como extra. En el móvil, un toque gana.</span></div>', {}),
+   ('<div class="step">Decisión 2</div><h2>¿Qué fotos pones?</h2>' + VS('Fotos de banco de imágenes', 'Fotos reales de tu local y tu equipo') + '<div class="fix"><b>Nosotros</b><span>B. Aunque sean sencillas, generan más confianza que una foto que sale en mil webs.</span></div>', {}),
+   ('<div class="step">Decisión 3</div><h2>¿Tu carta o catálogo?</h2>' + VS('Un PDF para descargar', 'Una página que se lee en el móvil') + '<div class="fix"><b>Nosotros</b><span>B. El PDF obliga a hacer zoom y Google lo entiende peor.</span></div>', {}),
+   ('<div class="step">Decisión 4</div><h2>¿Y los precios?</h2>' + VS('«Consultar precio»', 'Precios o «desde…» a la vista') + '<div class="fix"><b>Nosotros</b><span>B siempre que puedas. Quien ve un precio orientativo pregunta con más ganas.</span></div>', {}),
+   ('<div class="step">Decisión 5</div><h2>¿Qué va arriba del todo?</h2>' + VS('«Bienvenidos a nuestra web»', 'Qué haces, dónde y un botón') + '<div class="fix"><b>Nosotros</b><span>B. En 3 segundos el cliente debe saber si estás en el sitio correcto.</span></div>', {}),
+   (cta('¿Cuántas <span class="g">B</span> has elegido?', 'Cuéntanoslo en comentarios. Si dudas con alguna, te ayudamos.', 'Comenta 👇'), {}),
  ]),
- ('2026-12-16-checklist-fin-de-ano', [
-   ('<div class="tag">Checklist de fin de año ✅</div><h1>Antes del 31, <span class="g">revisa esto</span> en tu negocio</h1><p style="margin-top:44px">7 cosas rápidas para empezar 2027 sin sustos. Guárdalo 🔖</p>', {}),
-   BLOCK('En Google', 'Tu ficha', ['Horario especial de festivos (24, 25, 31 y 1)', 'Fotos de este año, no de hace cinco', 'Opiniones pendientes de responder']),
-   BLOCK('En tu web', 'Lo que ve el cliente', ['Precios y servicios actualizados para 2027', 'Teléfono y WhatsApp que se pulsan desde el móvil']),
-   BLOCK('Por dentro', 'Lo que no se ve', ['¿Cuándo caduca tu dominio? Mira la fecha de renovación', 'Copia de seguridad de la web, de las fotos y de los datos de clientes']),
-   (cta('¿Cuántas <span class="g">has marcado</span>?', 'Si te faltan varias, te ayudamos a dejarlo todo listo antes de Reyes.', 'Escríbenos 👇'), {}),
+ ('2026-12-23-felicitar-clientes', [
+   ('<div class="tag">Plantillas listas para copiar ✍️</div><h1>Cómo felicitar las fiestas <span class="g">a tus clientes</span></h1><p style="margin-top:44px">3 mensajes cortos, cercanos y sin parecer publicidad. Guárdalo 🔖</p>', {}),
+   (TPL('Para WhatsApp', '¡Hola! 🎄 Solo queríamos daros las gracias por confiar en nosotros este año. Os deseamos unas felices fiestas. El 24 y el 31 abrimos hasta las 14:00. ¡Nos vemos en 2027!', 'Mensaje a tus clientes · WhatsApp') + '<div class="fix"><b>Truco</b><span>Mándalo a tus clientes, nunca a una lista comprada. Cambia el horario por el tuyo.</span></div>', {}),
+   (TPL('Para tus redes', 'Este año habéis sido lo mejor del negocio 🙌 Gracias por cada visita, cada mensaje y cada recomendación. ¡Felices fiestas de parte de todo el equipo!', 'Publicación · Instagram y Facebook') + '<div class="fix"><b>Truco</b><span>Acompáñalo con una foto real del equipo. Funciona mejor que una postal genérica.</span></div>', {}),
+   (TPL('Para tu ficha de Google', '🎄 Horario de fiestas: 24 y 31 de 9:00 a 14:00. 25 de diciembre y 1 de enero, cerrado. ¡Gracias por este año y felices fiestas!', 'Novedad · Perfil de Empresa de Google') + '<div class="fix"><b>Truco</b><span>Publícalo como novedad y marca también el horario especial en la ficha.</span></div>', {}),
+   (cta('¿Ya has <span class="g">felicitado</span> a tus clientes?', 'Si quieres, te ayudamos a dejar tu web y tu ficha listas para 2027.', 'Escríbenos 👇'), {}),
  ]),
- ('2026-12-18-encuesta-clientes', [
-   POLL('¿Por dónde te llegan <span class="g">más clientes</span>?', [('A', 'Boca a boca'), ('B', 'Me buscan en Google o Google Maps'), ('C', 'Por Instagram, TikTok o Facebook'), ('D', 'Pasan por delante y entran')]),
-   ANS('A', 'Boca a boca', 'Pónselo fácil a quien te recomienda: un enlace corto a tu web o a tu WhatsApp que pueda reenviar.'),
-   ANS('B', 'Google o Maps', 'Cuida la ficha: horario al día, fotos reales y responder a todas las opiniones.'),
-   ANS('C', 'Redes sociales', 'Pon en la bio qué haces y un enlace a tu web o WhatsApp. Que no tengan que preguntar.'),
-   ANS('D', 'Pasan por delante', 'Que el escaparate lleve a algo: un QR a tu carta o catálogo, o a tu ficha de Google.'),
-   (cta('¿Cuál es <span class="g">la tuya</span>?', 'Responde A, B, C o D en comentarios y te damos una idea para tu caso.', 'Comenta 👇'), {}),
+ ('2026-12-24-tres-fantasmas', [
+   ('<div class="tag">Cuento de Navidad 🕯️</div><h1>Los 3 fantasmas <span class="g">de tu negocio</span></h1><p style="margin-top:44px">Esta noche vienen a visitarte. Desliza 👉</p>', {}),
+   ('<div class="emoji">👻</div><div class="step">Fantasma de las webs pasadas</div><h2>«¿Te acuerdas de cuándo hiciste tu web?»</h2><p>Fotos de hace años, un horario que ya no es y un «© 2017» abajo del todo.</p><div class="fix"><b>Consejo</b><span>Si no recuerdas la última vez que la tocaste, toca revisarla.</span></div>', {}),
+   ('<div class="emoji">🕯️</div><div class="step">Fantasma de la web presente</div><h2>«Mira lo que ve hoy un cliente en su móvil»</h2><p>Busca tu negocio en Google desde el móvil, como lo haría alguien que no te conoce.</p><div class="fix"><b>Consejo</b><span>¿Se entiende qué haces? ¿Puedes escribirte en un toque?</span></div>', {}),
+   ('<div class="emoji">🔮</div><div class="step">Fantasma de la web futura</div><h2>«Así podría ser tu enero»</h2><p>Una web clara, la ficha de Google al día y clientes que te encuentran y te escriben.</p><div class="fix"><b>Consejo</b><span>A diferencia del cuento, este futuro sí lo eliges tú.</span></div>', {}),
+   (cta('¡Feliz <span class="g">Nochebuena</span>! 🎄', 'Gracias por estar aquí este año. Cuando quieras, revisamos tu web gratis.', 'Escríbenos 👇'), {}),
  ]),
- ('2026-12-19-regalo-ultima-hora', [
-   ('<div class="tag">Último finde antes de Navidad 🎄</div><h1>Tus clientes buscan <span class="g">regalo de última hora</span></h1><p style="margin-top:44px">4 ideas para que te elijan a ti. Desliza 👉</p>', {}),
-   V(1, 'Tarjeta o bono regalo', 'Un servicio o un importe para regalar. Sirve para casi cualquier negocio.', 'Anúncialo en tu web, en Google y en el mostrador.', 'Idea'),
-   V(2, 'Horario de estos días, a la vista', 'Quien compra a última hora mira primero si estás abierto.', 'Ponlo en tu ficha de Google como horario especial.', 'Idea'),
-   V(3, 'Reserva por WhatsApp', '«¿Me lo guardas y lo recojo mañana?»', 'Un botón de WhatsApp en tu web hace ese mensaje en un toque.', 'Idea'),
-   V(4, 'Enséñalo envuelto', 'Una foto o un vídeo corto del regalo listo ayuda a decidir.', 'Súbelo a tus redes y a tu ficha de Google.', 'Idea'),
-   (cta('¿Vendes <span class="g">tarjetas regalo</span>?', 'Cuéntanos tu negocio y te decimos cómo ofrecerlas en tu web.', 'Escríbenos 👇'), {}),
+ ('2026-12-26-propositos-2027', [
+   ('<div class="tag">Propósitos de Año Nuevo 🥂</div><h1>5 propósitos <span class="g">que sí vas a cumplir</span> con tu negocio</h1><p style="margin-top:44px">Nada de apuntarse al gimnasio. Estos son cortos y realistas. Guárdalo 🔖</p>', {}),
+   BLOCK('Propósito 1 y 2', 'Que te encuentren', ['Revisar la ficha de Google una vez al mes: horario, fotos y novedades', 'Responder todas las opiniones, también las malas, con educación']),
+   BLOCK('Propósito 3', 'Que te escriban', ['Un botón de WhatsApp visible en la web y en la bio de tus redes']),
+   BLOCK('Propósito 4', 'Que te vean', ['Grabar un vídeo vertical corto a la semana: el día a día del negocio vale']),
+   BLOCK('Propósito 5', 'Que te recomienden', ['Pedir opinión a los clientes contentos, con naturalidad y sin presión']),
+   (cta('¿Cuál vas a <span class="g">cumplir primero</span>?', 'Dinos el número en comentarios. Te echamos una mano con cualquiera de ellos.', 'Comenta 👇'), {}),
  ]),
- ('2026-12-20-mitos-resenas', [
-   ('<div class="tag">Mitos y realidades 🕵️</div><h1>4 mitos sobre <span class="g">las opiniones de Google</span></h1><p style="margin-top:44px">¿Cuántos te creías? Desliza 👉</p>', {}),
-   MYTH('«Pedir una opinión queda mal»', 'Pedirla con naturalidad y sin presión es normal. Mucha gente opina si se lo pones fácil.'),
-   MYTH('«Las malas opiniones, mejor ignorarlas»', 'Responder con educación y dando una solución dice mucho de tu negocio a quien lo lee después.'),
-   MYTH('«Comprar opiniones es un atajo»', 'Las opiniones falsas van contra las normas de Google y te juegas la ficha. No merece la pena.'),
-   MYTH('«Con una tarjeta NFC llueven 5 estrellas»', 'La tarjeta solo hace que opinar sea un toque. Cada cliente opina lo que quiere: lo que cuenta es tu servicio.'),
-   (cta('¿Cuál te <span class="g">creías</span>?', 'Te ayudamos a pedir opiniones de forma honesta y sencilla.', 'Comenta 👇'), {}),
+ ('2026-12-27-red-green-flags', [
+   ('<div class="tag">Red flags vs green flags 🚩</div><h1>Antes de contratar tu web, <span class="g">fíjate en esto</span></h1><p style="margin-top:44px">Si en enero vas a renovar o estrenar web, guárdalo 🔖</p>', {}),
+   ('<div class="step">El dominio</div><h2>¿A nombre de quién está?</h2><div class="flag"><i>🚩</i><span><b>Red flag</b>Está a nombre de quien te hace la web y no sabes cómo recuperarlo.</span></div><div class="flag ok"><i>✅</i><span><b>Green flag</b>Está a tu nombre y tienes acceso.</span></div>', {}),
+   ('<div class="step">Las promesas</div><h2>¿Qué te aseguran?</h2><div class="flag"><i>🚩</i><span><b>Red flag</b>«Serás el primero en Google en una semana».</span></div><div class="flag ok"><i>✅</i><span><b>Green flag</b>Te explican qué se hace y qué depende de cada caso.</span></div>', {}),
+   ('<div class="step">El móvil</div><h2>¿Cómo se ve en el teléfono?</h2><div class="flag"><i>🚩</i><span><b>Red flag</b>Te enseñan la web solo en un ordenador grande.</span></div><div class="flag ok"><i>✅</i><span><b>Green flag</b>Te la enseñan primero en el móvil, que es donde te miran.</span></div>', {}),
+   ('<div class="step">Después de entregar</div><h2>¿Y si algo falla?</h2><div class="flag"><i>🚩</i><span><b>Red flag</b>Nadie sabe decirte quién la arregla ni cómo.</span></div><div class="flag ok"><i>✅</i><span><b>Green flag</b>Sabes a quién escribir y qué incluye el mantenimiento.</span></div>', {}),
+   (cta('¿Has visto alguna <span class="g">red flag</span>?', 'Cuéntanosla en comentarios. Si tienes dudas con tu web, te la revisamos gratis.', 'Escríbenos 👇'), {}),
  ]),
 ]
