@@ -100,24 +100,30 @@ LETTER = lambda n, wish, sub: S(RED(f'Deseo {n} 🎅') +
        f'<div style="font-size:78px;line-height:1.15;font-weight:800;margin-top:34px">{wish}</div></div><p>{sub}</p>')
 BTW = lambda emo, t, sub: S(GREEN('Mientras tanto, tu web btw 💻') +
        f'<div class="react" style="margin-top:0">{emo}</div><div class="fact" style="font-size:88px;margin-top:40px">{t}</div><p>{sub}</p>')
+GOLD = lambda t: PILL(t,'#e8c766','rgba(232,199,102,.12)','rgba(232,199,102,.5)')
+INOC = lambda frase, verdad: S(PILL('Frases que no cuelan 🙃') + f'<div class="fact" style="font-size:80px">{frase}</div>'
+       '<div style="display:inline-block;margin-top:70px;background:#fafafa;color:#0a0a0a;border-radius:24px;padding:26px 44px;font-size:76px;font-weight:800;transform:rotate(-4deg);box-shadow:0 20px 50px rgba(0,0,0,.6)">¡Inocente! 🐟</div>'
+       f'<p>{verdad}</p>', 'or')
+UVA = lambda start, items: S(GOLD(f'Campanadas {start} a {start+len(items)-1} 🔔') + '<div class="react" style="margin-top:0;font-size:180px">🍇</div>'
+       + ''.join(f'<div style="display:flex;gap:30px;align-items:flex-start;font-size:56px;line-height:1.3;color:#fafafa;margin-top:48px"><span style="flex:none;width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#6d28d9);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:48px">{start+k}</span><span>{t}</span></div>' for k, t in enumerate(items)))
 REELS = {
- 'reel-2026-12-22-querido-papa-noel': [
-   S(RED('Trend «Dear Santa» 🎅') + '<div class="react" style="margin-top:0">✉️</div><h1 style="margin-top:50px">Querido Papá Noel, mi negocio es <span class="g">una talla…</span></h1><p>Esta es su carta 👇</p>', 'or'),
-   LETTER(1, '«…agenda llena en enero» 📅', 'Que la cuesta de enero se note menos.'),
-   LETTER(2, '«…que me encuentren en Google» 📍', 'Y que vean mi horario de verdad, no el de 2019.'),
-   LETTER(3, '«…que me escriban por WhatsApp» 💬', 'Sin tener que buscar mi número en tres sitios.'),
-   LETTER(4, '«…una web que se vea bien en el móvil» 📱', 'Sin hacer zoom ni pelearse con los botones.'),
-   S('<div class="react" style="margin-top:0">🎁</div><h1 style="margin-top:50px">Algunos deseos <span class="g">no hace falta pedírselos</span> a Papá Noel.</h1><p>Se pueden trabajar desde ya.</p>'),
-   END('¿Qué pondría <span class="g">tu negocio</span> en su carta?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
+ 'reel-2026-12-28-inocentes': [
+   S(RED('28 de diciembre 🐟') + '<div class="react" style="margin-top:0">🐟</div><h1 style="margin-top:50px">Día de los Inocentes, <span class="g">versión negocio</span></h1><p>Frases que se oyen mucho… y no cuelan 👇</p>', 'or'),
+   INOC('«Con tener Instagram ya no necesito web»', 'Tu web y tu ficha de Google son tuyas. Las redes, prestadas.'),
+   INOC('«Mis clientes ya se saben mi horario»', 'Quien te busca por primera vez lo mira en Google.'),
+   INOC('«Las opiniones de Google no las lee nadie»', 'Mucha gente las lee antes de decidir dónde ir.'),
+   INOC('«Mi web se ve bien, en el ordenador»', 'Tus clientes te miran sobre todo desde el móvil.'),
+   S('<div class="react" style="margin-top:0">😉</div><h1 style="margin-top:50px">Lo que <span class="g">no es broma</span>:</h1><p>una web clara y una ficha de Google cuidada ayudan a que te encuentren.</p>'),
+   END('¿Cuál <span class="g">te han dicho</span> a ti?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
  ],
- 'reel-2026-12-25-mientras-turron': [
-   S(GREEN('25 de diciembre 🎄') + '<div class="react" style="margin-top:0">🍽️</div><h1 style="margin-top:50px">Todos de comida de Navidad, <span class="g">con turrón y sobremesa</span>…</h1><p>Mientras tanto, tu web btw 👇</p>'),
-   BTW('📍', 'Enseñando tu horario de fiestas', 'A quien te busca en Google para mañana.'),
-   BTW('📖', 'Mostrando tu carta o tus servicios', 'Claros y legibles en el móvil, sin PDF.'),
-   BTW('💬', 'Recogiendo mensajes por WhatsApp', 'Para que los respondas cuando vuelvas.'),
-   BTW('⭐', 'Enseñando tus opiniones de Google', 'Para que quien duda lea lo que cuentan otros clientes.'),
-   S('<div class="react" style="margin-top:0">😌</div><h1 style="margin-top:50px">Tú descansas. <span class="g">Tu web, no.</span></h1><p>Feliz Navidad de parte de Agencia JS.</p>'),
-   END('¿Tu web <span class="g">trabaja</span> por ti?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
+ 'reel-2026-12-31-uvas-web': [
+   S(GOLD('31 de diciembre 🥂') + '<div class="react" style="margin-top:0">🍇</div><h1 style="margin-top:50px">Las 12 uvas <span class="g">de tu web</span></h1><p>Una por campanada. ¿Cuántas te comes? 👇</p>'),
+   UVA(1, ['Se ve bien en el móvil', 'Se entiende qué haces en segundos', 'Botón de WhatsApp a la vista']),
+   UVA(4, ['Horario al día', 'Fotos reales y recientes', 'Carga rápido con datos móviles']),
+   UVA(7, ['Tiene el candado de seguridad', 'Ficha de Google completa', 'Opiniones respondidas']),
+   UVA(10, ['Enlace en la bio de tus redes', 'Dominio a tu nombre', 'Sabes a quién llamar si falla']),
+   S('<div class="react" style="margin-top:0">🥂</div><h1 style="margin-top:50px">¿Cuántas <span class="g">te has comido</span>?</h1><p>12 de 12: año redondo. Si te atragantas con alguna, te echamos una mano.</p>'),
+   END('¡Feliz <span class="g">2027</span>! 🎉', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
  ],
 }
 
