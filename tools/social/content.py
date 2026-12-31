@@ -1,4 +1,4 @@
-# Contenido de los carruseles 29 dic 2026 – 3 ene 2027 (Agencia JS)
+# Contenido de los carruseles 4 – 10 ene 2027 (Agencia JS)
 def V(n, title, text, tip, label='Truco'):
     return (f'<div class="num">{n}</div><h2>{title}</h2><p>{text}</p>'
             f'<div class="fix"><b>{label}</b><span>{tip}</span></div>', {})
@@ -73,46 +73,66 @@ def ANS(k, title, tip):
     return (f'<div class="step">Si has respondido {k}</div><h2>{title}</h2>'
             f'<div class="fix"><b>Consejo</b><span>{tip}</span></div>', {})
 
+
+def VF(n, claim, ok, why):
+    col, lab = ('#86efac', 'Verdadero ✅') if ok else ('#fca5a5', 'Falso ❌')
+    cls = 'real' if ok else 'flag'
+    return (f'<div class="step">Afirmación {n}</div><h2 style="font-size:66px">«{claim}»</h2>'
+            f'<div class="{cls}" style="margin-top:44px;display:block"><b style="color:{col};font-size:34px">{lab}</b><span style="font-size:36px;line-height:1.4;color:#fafafa">{why}</span></div>', {})
+
+TIERC = {'S': ('#e8c766', 'rgba(232,199,102,.12)'), 'A': ('#86efac', 'rgba(34,197,94,.10)'), 'B': ('#7cc0ff', 'rgba(58,155,255,.10)'), 'C': ('#fca5a5', 'rgba(239,68,68,.10)')}
+def TIER(t, title, items):
+    c, bg = TIERC[t]
+    rows = ''.join(f'<div class="check"><i style="border-color:{c};color:{c}">•</i><span>{x}</span></div>' for x in items)
+    return (f'<div style="display:flex;align-items:center;gap:34px;margin-bottom:20px"><div style="width:170px;height:170px;border-radius:36px;background:{bg};border:4px solid {c};color:{c};font-family:Inter Display;font-size:120px;font-weight:800;display:flex;align-items:center;justify-content:center">{t}</div>'
+            f'<h2 style="font-size:64px;margin:0">{title}</h2></div>{rows}', {})
+
+def OPI(n, op, why):
+    return (f'<div class="myth" style="color:#fdba74;background:rgba(251,146,60,.12);border-color:rgba(251,146,60,.5)">Opinión impopular #{n} 🌶️</div><h2 style="font-size:70px">{op}</h2>'
+            f'<div class="fix"><b>Por qué</b><span>{why}</span></div>', {})
+
 POSTS = [
- ('2026-12-29-tarta-logros', [
-   ('<div class="tag">La tarta de logros 🎂</div><h1>Antes de cerrar el año, <span class="g">celebra lo que sí hiciste</span></h1><p style="margin-top:44px">Las metas grandes están bien, pero los pasos pequeños también cuentan. Pon una vela por cada uno 👉</p>', {}),
-   BLOCK('🕯️ Velas 1 y 2', 'Que te encuentren', ['Actualizaste el horario en tu ficha de Google', 'Subiste fotos nuevas del local o de tu trabajo']),
-   BLOCK('🕯️ Velas 3 y 4', 'Que te escriban', ['Respondiste las opiniones, también las no tan buenas', 'Pusiste tu WhatsApp fácil de encontrar']),
-   BLOCK('🕯️ Velas 5 y 6', 'Que te vean', ['Grabaste tu primer vídeo para redes', 'Te atreviste a enseñar el día a día del negocio']),
-   ('<div class="emoji">🎂</div><h2>¿Ninguna vela este año?</h2><p>No pasa nada. Llevar un negocio ya es mucho trabajo.</p><div class="fix"><b>Consejo</b><span>Elige una sola vela para enero y enciéndela. Una es mejor que ninguna.</span></div>', {}),
-   (cta('¿Cuántas <span class="g">velas</span> tiene tu tarta?', 'Dínoslo en comentarios. Si quieres encender alguna en enero, te echamos una mano.', 'Comenta 👇'), {}),
+ ('2027-01-04-cuesta-enero', [
+   ('<div class="tag">Cuesta de enero 🧗</div><h1>5 mejoras para tu negocio que <span class="g">no cuestan dinero</span></h1><p style="margin-top:44px">Solo un rato y ganas de hacerlo. Desliza 👉</p>', {}),
+   V('1', 'Quita el horario de Navidad', 'En tu ficha de Google, en la web y en la bio de tus redes.', 'Revisa también los festivos de enero marcados como horario especial.'),
+   V('2', 'Responde las opiniones pendientes', 'Las buenas y las no tan buenas. Desde tu perfil de Google, gratis.', 'Una respuesta corta y amable vale más que ninguna.'),
+   V('3', 'Sube 3 fotos de esta semana', 'El local, tu equipo o un trabajo recién terminado.', 'Con luz natural y el móvil en horizontal quedan mejor en la ficha.'),
+   V('4', 'Prepara un mensaje de bienvenida', 'En WhatsApp Business puedes dejar una respuesta automática gratis.', 'Pon tu horario y un enlace a tu web para resolver dudas rápido.'),
+   V('5', 'Revisa el enlace de tu bio', '¿Lleva a tu web, a tu WhatsApp o a una página que ya no existe?', 'Pruébalo tú desde el móvil, como lo haría un cliente.'),
+   (cta('¿Cuántas <span class="g">haces esta semana</span>?', 'Y si quieres ir un paso más allá, te revisamos gratis tu web y tu ficha.', 'Escríbenos 👇'), {}),
  ]),
- ('2026-12-30-nfc-como-funciona', [
-   ('<div class="tag">Consejo rápido 💡</div><h1>Tarjeta NFC de reseñas: <span class="g">cómo funciona</span> en 3 pasos</h1><p style="margin-top:44px">Sin apps, sin buscar tu negocio, sin complicaciones. Desliza 👉</p>', {}),
-   V('1', 'El cliente acerca el móvil', 'A la tarjeta o al expositor de tu mostrador. No tiene que descargar nada.', 'Si su móvil no lee NFC, puede escanear el código QR de la misma tarjeta.', 'Bueno saber'),
-   V('2', 'Se abre tu ficha de Google', 'Directo a la ventana para dejar su opinión, sin tener que buscarte.', 'Cuantos menos pasos, más fácil es animarse a escribir.'),
-   V('3', 'Escribe lo que le ha parecido', 'El cliente decide qué contar y cuántas estrellas poner. Opiniones reales.', 'Pídela en el momento: justo cuando sale contento.'),
-   MYTH('La tarjeta consigue reseñas de 5 estrellas sola', 'No promete estrellas ni opiniones automáticas. Lo que hace es quitar pasos a quien ya quiere dejar su opinión.'),
-   (cta('¿Te imaginas una <span class="g">en tu mostrador</span>?', 'Te enseñamos cómo quedaría con tu logo y tus colores.', 'Escríbenos 👇'), {}),
+ ('2027-01-06-verdadero-falso', [
+   ('<div class="tag">Quiz de Reyes 👑</div><h1>¿Verdadero o falso? <span class="g">Edición Google</span></h1><p style="margin-top:44px">Apunta tus respuestas antes de mirar la solución. Desliza 👉</p>', {}),
+   VF(1, 'El horario de mi ficha de Google lo puedo cambiar yo, gratis', True, 'Desde tu Perfil de Empresa en Google, en pocos minutos. También los horarios especiales de festivos.'),
+   VF(2, 'Responder una opinión negativa solo empeora las cosas', False, 'Una respuesta educada demuestra a los demás clientes que te importa su experiencia.'),
+   VF(3, 'Si pongo “el mejor de la zona” en el nombre, saldré primero', False, 'Google pide usar el nombre real del negocio. Añadir palabras extra va contra sus normas.'),
+   VF(4, 'Las fotos de la ficha ayudan a decidir', True, 'Enseñan qué se va a encontrar el cliente antes de ir. Mejor si son reales y recientes.'),
+   VF(5, 'Si mi web va lenta en el móvil, alguien se irá antes de verla', True, 'Mucha gente busca desde el móvil y con prisa. Que cargue rápido es parte de causar buena impresión.'),
+   (cta('¿Cuántas <span class="g">has acertado</span>?', 'Dinos tu resultado en comentarios. Si quieres, revisamos tu ficha gratis.', 'Comenta 👇'), {}),
  ]),
- ('2027-01-01-ficha-antes-despues', [
-   ('<div class="tag">Antes / después ✨</div><h1>Tu ficha de Google, <span class="g">lista para 2027</span></h1><p style="margin-top:44px">Es lo primero que ve mucha gente al buscarte. 5 retoques rápidos 👉</p>', {}),
-   SINO('1', 'El horario', 'Sigue puesto el horario de verano en pleno enero.', 'Horario actual y los festivos marcados como horario especial.'),
-   SINO('2', 'Las fotos', 'Tres fotos borrosas de hace años.', 'Fotos recientes del local, del equipo y de tu trabajo.'),
-   SINO('3', 'La descripción', 'Vacía o con «empresa líder con años de experiencia».', 'Qué haces y para quién, en dos líneas claras.'),
-   SINO('4', 'Las opiniones', 'Sin responder, ni las buenas ni las malas.', 'Todas respondidas, con educación y en pocos días.'),
-   SINO('5', 'El contacto', 'Sin web ni forma rápida de escribirte.', 'Enlace a tu web, teléfono y botón de WhatsApp.'),
-   (cta('¿Tu ficha está en <span class="g">antes o después</span>?', 'Si no lo tienes claro, te la revisamos gratis y te decimos qué cambiar.', 'Escríbenos 👇'), {}),
+ ('2027-01-08-tier-list-web', [
+   ('<div class="tag">Tier list 📊</div><h1>Lo que hace que <span class="g">te escriban</span> desde tu web</h1><p style="margin-top:44px">De imprescindible a lo que sobra. Desliza 👉</p>', {}),
+   TIER('S', 'Imprescindible', ['Botón de WhatsApp o llamada a un toque', 'Se entiende qué haces en 3 segundos']),
+   TIER('A', 'Muy recomendable', ['Horario y mapa para llegar', 'Fotos reales de tu trabajo y del local']),
+   TIER('B', 'Suma puntos', ['Opiniones de tus clientes a la vista', 'Precios orientativos o «desde»']),
+   TIER('C', 'Lo que sobra', ['«Bienvenidos a nuestra web» como titular', 'Música o vídeos que se ponen solos', 'Formularios de diez campos']),
+   (cta('¿Tu web tiene <span class="g">todo lo S</span>?', 'Te la revisamos gratis y te decimos en qué tier está cada cosa.', 'Escríbenos 👇'), {}),
  ]),
- ('2027-01-02-que-necesita-tu-negocio', [
-   POLL('¿Qué le pasa más <span class="g">a tu negocio</span>?', [('A', 'Me buscan y no me encuentran'), ('B', 'Me encuentran, pero no me escriben'), ('C', 'Trabajo bien, pero tengo pocas opiniones'), ('D', 'Hago cosas chulas y nadie las ve')]),
-   ANS('A', 'Lo tuyo es el SEO local', 'Ficha de Google completa y una web que diga claro qué haces y dónde. Es lo que ayuda a que te encuentren cerca.'),
-   ANS('B', 'Lo tuyo es una web más clara', 'Que en 3 segundos se entienda qué ofreces y que escribirte por WhatsApp sea un solo toque.'),
-   ANS('C', 'Lo tuyo es facilitar las opiniones', 'Una tarjeta NFC de reseñas en el mostrador quita pasos a los clientes contentos que quieren opinar.'),
-   ANS('D', 'Lo tuyo son los vídeos cortos', 'Un vídeo vertical que enseñe tu trabajo y tu día a día, pensado para Reels y TikTok.'),
-   (cta('¿Qué letra <span class="g">eres tú</span>?', 'Respóndenos con la letra y te contamos por dónde empezaríamos.', 'Comenta 👇'), {}),
+ ('2027-01-09-opiniones-impopulares', [
+   ('<div class="tag">Sin filtro 🌶️</div><h1>Opiniones impopulares <span class="g">sobre las webs</span> de negocio</h1><p style="margin-top:44px">¿Estás de acuerdo? Desliza y dinos cuál te escuece 👉</p>', {}),
+   OPI(1, 'Tu web no necesita diez páginas', 'Para muchos negocios locales, una sola página clara convierte mejor que un laberinto de menús.'),
+   OPI(2, 'Un vídeo con el móvil puede funcionar mejor que uno perfecto', 'En Reels y TikTok lo natural conecta. Lo importante es que se entienda y enganche al principio.'),
+   OPI(3, 'No tienes que estar en todas las redes', 'Mejor dos redes bien llevadas que cinco abandonadas desde hace meses.'),
+   OPI(4, 'El formulario de contacto largo espanta clientes', 'Si escribirte cuesta, muchos lo dejan para luego. Un WhatsApp a un toque es más fácil.'),
+   (cta('¿Con cuál <span class="g">no estás de acuerdo</span>?', 'Abrimos debate en comentarios. Y si quieres una web sencilla y clara, hablamos.', 'Comenta 👇'), {}),
  ]),
- ('2027-01-03-rebajas-web', [
-   ('<div class="tag">Checklist 🛍️</div><h1>Después de Reyes llegan las rebajas: <span class="g">¿tu web está lista?</span></h1><p style="margin-top:44px">5 cosas para revisar esta semana. Guárdalo 🔖</p>', {}),
-   BLOCK('Paso 1 y 2', 'Que se vea la oferta', ['Un aviso arriba con las fechas y las condiciones claras', 'El precio de antes y el de ahora, bien visibles']),
-   BLOCK('Paso 3', 'Que sepan cuándo abres', ['Horario especial actualizado en la web y en tu ficha de Google']),
-   BLOCK('Paso 4', 'Que compren tranquilos', ['La política de cambios y devoluciones fácil de encontrar']),
-   BLOCK('Paso 5', 'Que se enteren', ['Una publicación o historia avisando y el enlace en la bio de tus redes']),
-   (cta('¿Cuántos <span class="g">tienes ya</span>?', 'Si te falta alguno, te ayudamos a tenerlo listo antes de que empiecen.', 'Escríbenos 👇'), {}),
+ ('2027-01-10-responder-opinion-negativa', [
+   ('<div class="tag">Guía rápida 🛟</div><h1>Te han dejado una <span class="g">opinión negativa</span>. ¿Y ahora qué?</h1><p style="margin-top:44px">4 pasos y una plantilla para responder bien. Guárdalo 🔖</p>', {}),
+   V('1', 'No respondas en caliente', 'Léela, respira y vuelve a ella con calma.', 'Responde en pocos días: que se vea que estás pendiente.', 'Consejo'),
+   V('2', 'Agradece y escucha', 'Da las gracias por contarlo y nombra el problema concreto.', 'Así demuestras que la has leído de verdad, no que copias y pegas.', 'Consejo'),
+   V('3', 'Discúlpate sin excusas', 'Si algo salió mal, reconócelo. Si no, explícalo con educación y en dos líneas.', 'Recuerda que la respuesta la leen también tus futuros clientes.', 'Consejo'),
+   V('4', 'Lleva la conversación fuera', 'Ofrece un teléfono o WhatsApp para arreglarlo en privado.', 'Nunca publiques datos personales del cliente en la respuesta.', 'Consejo'),
+   (TPL('Plantilla para copiar', 'Hola, [nombre]. Gracias por contarnos tu experiencia y sentimos que [lo que pasó]. No es lo que queremos para nadie. Escríbenos al [teléfono] y lo vemos juntos. Un saludo, [tu nombre].', 'Respuesta del propietario · Google'), {}),
+   (cta('¿Tienes alguna <span class="g">sin responder</span>?', 'Te ayudamos a poner al día tu ficha de Google y tus opiniones.', 'Escríbenos 👇'), {}),
  ]),
 ]

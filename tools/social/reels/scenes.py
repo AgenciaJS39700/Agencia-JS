@@ -106,24 +106,35 @@ INOC = lambda frase, verdad: S(PILL('Frases que no cuelan 🙃') + f'<div class=
        f'<p>{verdad}</p>', 'or')
 UVA = lambda start, items: S(GOLD(f'Campanadas {start} a {start+len(items)-1} 🔔') + '<div class="react" style="margin-top:0;font-size:180px">🍇</div>'
        + ''.join(f'<div style="display:flex;gap:30px;align-items:flex-start;font-size:56px;line-height:1.3;color:#fafafa;margin-top:48px"><span style="flex:none;width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#6d28d9);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:48px">{start+k}</span><span>{t}</span></div>' for k, t in enumerate(items)))
+
+SLICE = lambda n, item, win, sub: S(GOLD(f'Porción {n} 👑') +
+       '<div style="background:linear-gradient(135deg,#f3d9a4,#d9a35b);border-radius:200px 200px 40px 40px;padding:70px 60px 60px;color:#3b2410;box-shadow:0 30px 80px rgba(0,0,0,.6);border:6px solid #f7e7c4">'
+       '<div style="display:flex;gap:18px;font-size:60px;margin-bottom:24px">🍒🍊🍈</div>'
+       f'<div style="font-size:76px;line-height:1.15;font-weight:800">{item}</div></div>'
+       + (f'<div style="display:inline-block;margin-top:70px;background:#16a34a;color:#fff;border-radius:28px;padding:28px 50px;font-size:84px;font-weight:800;transform:rotate(-3deg);box-shadow:0 20px 50px rgba(0,0,0,.6)">🎁 ¡Sorpresa!</div>' if win else
+          f'<div style="display:inline-block;margin-top:70px;background:#7c4a1e;color:#fff;border-radius:28px;padding:28px 50px;font-size:84px;font-weight:800;transform:rotate(3deg);box-shadow:0 20px 50px rgba(0,0,0,.6)">🫘 Haba…</div>')
+       + f'<p>{sub}</p>', '' if win else 'or')
+BUB = lambda msgs: ('<div style="background:#0b141a;border-radius:44px;padding:44px;box-shadow:0 30px 80px rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.1)">'
+       '<div style="color:#8a8a93;font-size:34px;margin-bottom:26px">WhatsApp · Tu Negocio</div>'
+       + ''.join(f'<div style="background:#202c33;color:#fff;border-radius:34px 34px 34px 8px;padding:28px 36px;font-size:50px;line-height:1.3;margin:0 90px 24px 0">{m}<div style="text-align:right;font-size:28px;color:#8a8a93;margin-top:8px">{h}</div></div>' for m, h in msgs)
+       + '</div>')
 REELS = {
- 'reel-2026-12-28-inocentes': [
-   S(RED('28 de diciembre 🐟') + '<div class="react" style="margin-top:0">🐟</div><h1 style="margin-top:50px">Día de los Inocentes, <span class="g">versión negocio</span></h1><p>Frases que se oyen mucho… y no cuelan 👇</p>', 'or'),
-   INOC('«Con tener Instagram ya no necesito web»', 'Tu web y tu ficha de Google son tuyas. Las redes, prestadas.'),
-   INOC('«Mis clientes ya se saben mi horario»', 'Quien te busca por primera vez lo mira en Google.'),
-   INOC('«Las opiniones de Google no las lee nadie»', 'Mucha gente las lee antes de decidir dónde ir.'),
-   INOC('«Mi web se ve bien, en el ordenador»', 'Tus clientes te miran sobre todo desde el móvil.'),
-   S('<div class="react" style="margin-top:0">😉</div><h1 style="margin-top:50px">Lo que <span class="g">no es broma</span>:</h1><p>una web clara y una ficha de Google cuidada ayudan a que te encuentren.</p>'),
-   END('¿Cuál <span class="g">te han dicho</span> a ti?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
+ 'reel-2027-01-05-roscon': [
+   S(GOLD('Roscón de Reyes 👑') + '<div class="react" style="margin-top:0">👑</div><h1 style="margin-top:50px">El roscón de tu web: <span class="g">¿sorpresa o haba?</span></h1><p>Vamos porción a porción 👇</p>'),
+   SLICE(1, 'Pedir cita por WhatsApp en un solo toque', True, 'Cuanto más fácil escribirte, más gente lo hace.'),
+   SLICE(2, 'La web tarda una eternidad en abrir en el móvil', False, 'Y quien tiene prisa se va a la siguiente.'),
+   SLICE(3, 'Horario al día en Google y en la web', True, 'Nadie llega a la puerta cerrada.'),
+   SLICE(4, '«Contacto: rellene este formulario de doce campos»', False, 'Muchos lo dejan para luego… y luego no vuelven.'),
+   S('<div class="react" style="margin-top:0">😉</div><h1 style="margin-top:50px">Ya sabes la tradición: <span class="g">al que le toca el haba, paga el roscón</span></h1><p>Mejor que a tu web le toquen sorpresas.</p>'),
+   END('¿Cuántas sorpresas <span class="g">tiene tu web</span>?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
  ],
- 'reel-2026-12-31-uvas-web': [
-   S(GOLD('31 de diciembre 🥂') + '<div class="react" style="margin-top:0">🍇</div><h1 style="margin-top:50px">Las 12 uvas <span class="g">de tu web</span></h1><p>Una por campanada. ¿Cuántas te comes? 👇</p>'),
-   UVA(1, ['Se ve bien en el móvil', 'Se entiende qué haces en segundos', 'Botón de WhatsApp a la vista']),
-   UVA(4, ['Horario al día', 'Fotos reales y recientes', 'Carga rápido con datos móviles']),
-   UVA(7, ['Tiene el candado de seguridad', 'Ficha de Google completa', 'Opiniones respondidas']),
-   UVA(10, ['Enlace en la bio de tus redes', 'Dominio a tu nombre', 'Sabes a quién llamar si falla']),
-   S('<div class="react" style="margin-top:0">🥂</div><h1 style="margin-top:50px">¿Cuántas <span class="g">te has comido</span>?</h1><p>12 de 12: año redondo. Si te atragantas con alguna, te echamos una mano.</p>'),
-   END('¡Feliz <span class="g">2027</span>! 🎉', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
+ 'reel-2027-01-07-vuelta-rutina': [
+   S(PILL('POV 📱') + '<div class="react" style="margin-top:0">☕</div><h1 style="margin-top:50px">Primer día después de Reyes y <span class="g">abres el WhatsApp</span> del negocio</h1>', 'or'),
+   S(BUB([('¿Abrís hoy?', '08:02'), ('¿Qué horario tenéis ahora?', '08:15'), ('¿Cuánto cuesta…?', '08:31')]) + '<p>Las mismas preguntas de siempre. Otra vez.</p>', 'or'),
+   S(PILL('Spoiler 💡','#86efac','rgba(34,197,94,.12)','rgba(34,197,94,.5)') + '<div class="fact" style="font-size:96px">Muchas de esas preguntas <span class="g">se pueden responder solas</span></div>'),
+   S('<div class="lab">Para que te pregunten menos:</div>' + CHECKS(['Horario al día en tu web y en Google', 'Precios orientativos o «desde» a la vista', 'Botón para pedir cita o escribirte en un toque', 'Mensaje automático en WhatsApp Business'])),
+   S('<div class="react" style="margin-top:0">😌</div><h1 style="margin-top:50px">Y tú, a lo tuyo: <span class="g">atender a quien ya viene</span></h1><p>Menos mensajes repetidos, más tiempo para tu trabajo.</p>'),
+   END('¿Cuál es la pregunta que <span class="g">más te repiten</span>?', 'Web, SEO local, tarjetas NFC de reseñas y vídeos para tu negocio.'),
  ],
 }
 
