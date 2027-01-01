@@ -36,7 +36,7 @@ export default {
       4: [s("10:00", "yinyang", 14, CH, "Adriana", { on: 1 }), s("11:20", "embarazo", 10, CH, "Adriana", { on: 1 }), s("12:30", "postnatal", 10, CH, "Adriana", { on: 1 }),
           s("17:30", "restaurativo-core", 14, CH, "Sandra"), s("18:15", "fisiopilates", 10, SU, "Sus"), s("18:30", "embarazo", 10, CH, "Sandra", { on: 1 }),
           s("19:30", "func-avanzado", 12, SU, "Sus"), s("19:30", "yinyang", 14, CH, "Sandra", { on: 1 }), s("20:45", "gap-tonif", 12, CH, "Sus")],
-      5: [s("17:15", "familia", 16, SU, "Adriana", { nota: "Un viernes al mes" }), s("17:30", "salsa-1", 20, SU, "Sergio"), s("19:00", "salsa-0", 20, SU, "Sergio")],
+      5: [s("17:15", "familia", 16, SU, "Adriana", { nota: "Un viernes al mes" }), s("17:30", "salsa-1", 12, SU, "Sergio"), s("19:00", "salsa-0", 12, SU, "Sergio")],
       6: [s("10:30", "restaurativo", 14, CH, "Adriana")],
     },
     extra: [
