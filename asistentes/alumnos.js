@@ -401,6 +401,12 @@ function correoReset(cfg, nombre, enlace) {
      ${boton(cfg, enlace, "Poner una contraseña nueva")}
      <p style="font-size:14px;color:#555;line-height:1.6">El enlace vale durante 1 hora y solo se puede usar una vez. Si no lo has pedido tú, ignora este correo: tu contraseña no cambia.</p>`);
 }
+function correoEnlace(cfg, nombre, enlace) {
+  return marco(cfg, "Tu acceso",
+    `<p style="font-size:15px;line-height:1.7">${nombre ? "Hola " + esc(nombre) + ", t" : "T"}e damos acceso directo a tu cuenta de ${esc(cfg.negocio.nombre)}. Desde ahí puedes ver tus clases, reservar y pagar tus bonos.</p>
+     ${boton(cfg, enlace, "Acceder a mi cuenta")}
+     <p style="font-size:14px;color:#555;line-height:1.6">El enlace es personal y vale durante 7 días. Si no lo esperabas, puedes ignorar este correo.</p>`);
+}
 function correoBono(cfg, b, p) {
   return marco(cfg, "Bono activado",
     `<p style="font-size:15px;line-height:1.7">Ya está. Tu <b>${esc(p.nombre)}</b> está activo.</p>
@@ -449,6 +455,36 @@ export async function atenderAlumnos(request, env, ctx, cfg, ruta, url, cab, ori
        <h1 style="font-size:22px;margin:0 0 10px;color:#3e2156">Listo, te hemos dado de baja</h1>
        <p style="color:#555;line-height:1.6">No volverás a recibir ofertas ni novedades de ${esc(cfg.negocio.nombre)}. Los avisos de tus clases reservadas sí te seguirán llegando.</p>
        <p><a href="${esc(sitio)}" style="color:${esc(cfg.color)};font-weight:700">Volver a la web</a></p></div></body></html>`,
+      { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+
+  /* ---- acceso con el enlace del correo (un clic): abre la sesión y entra ---- */
+  if (ruta === "enlace") {
+    const t = String(url.searchParams.get("t") || "").slice(0, 48);
+    if (/^[0-9a-f]{48}$/.test(t)) {
+      const c = await env.CITAS.prepare(
+        "SELECT id, email FROM al_codigos WHERE slug = ?1 AND tipo = 'enlace' AND usado = 0 AND expira > datetime('now') AND codigo_hash = ?2 ORDER BY id DESC LIMIT 1"
+      ).bind(cfg.slug, await sha256(t)).first();
+      if (c) {
+        const a = await env.CITAS.prepare("SELECT id FROM alumnos WHERE slug = ?1 AND email = ?2").bind(cfg.slug, c.email).first();
+        if (a) {
+          const tok = alAzar(32);
+          await env.CITAS.batch([
+            env.CITAS.prepare("UPDATE al_codigos SET usado = 1 WHERE id = ?1").bind(c.id),
+            env.CITAS.prepare("INSERT INTO al_sesiones (token_hash, alumno_id, expira) VALUES (?1, ?2, datetime('now', ?3))").bind(await sha256(tok), a.id, `+${DIAS_SESION} days`),
+            env.CITAS.prepare("UPDATE alumnos SET visto = datetime('now') WHERE id = ?1").bind(a.id),
+          ]);
+          return new Response(null, { status: 302, headers: { "Location": `${sitio}mi-cuenta/`, "Set-Cookie": ponCookie(tok, DIAS_SESION * 86400), "Cache-Control": "no-store" } });
+        }
+      }
+    }
+    return new Response(
+      `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enlace caducado</title>
+       <body style="font-family:system-ui,sans-serif;background:#f4effa;margin:0;display:grid;place-items:center;min-height:100vh;padding:24px">
+       <div style="background:#fff;border-radius:18px;padding:32px;max-width:420px;text-align:center;box-shadow:0 20px 50px -30px rgba(0,0,0,.4)">
+       <h1 style="font-size:22px;margin:0 0 10px;color:#3e2156">Este enlace ya no vale</h1>
+       <p style="color:#555;line-height:1.6">Puede que lo hayas usado ya o que haya caducado. Entra con tu correo desde la web o pídele al estudio que te envíe uno nuevo.</p>
+       <p><a href="${esc(sitio)}mi-cuenta/" style="color:${esc(cfg.color)};font-weight:700">Ir a mi cuenta</a></p></div></body></html>`,
       { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
   }
 
@@ -905,6 +941,24 @@ export async function atenderPanelAlumnos(request, env, cfg, ruta, url, apuntar)
     const fac = await env.CITAS.prepare(
       "SELECT COALESCE(SUM(importe),0) AS total, COUNT(*) AS n FROM pagos WHERE slug = ?1 AND alumno_id = ?2 AND numero IS NOT NULL").bind(cfg.slug, id).first();
     return res({ alumna: a, bonos: bonos.results || [], citas: (citas.results || []).map((c) => ({ ...c, hora: hhmm(c.inicio) })), pagos: pagos.results || [], facturado: fac || { total: 0, n: 0 } });
+  }
+
+  /* ---- enviar a la alumna un enlace de acceso (entra a su cuenta y puede pagar su bono) ---- */
+  if (ruta === "panel/alumna/enlace" && post) {
+    const b = await cuerpo();
+    const id = +b.id || 0;
+    const a = await env.CITAS.prepare("SELECT id, email, nombre FROM alumnos WHERE id = ?1 AND slug = ?2").bind(id, cfg.slug).first();
+    if (!a) return res({ error: "No encontrada" }, 404);
+    if (!a.email || !RE_MAIL.test(a.email)) return res({ error: "Esta alumna no tiene un correo válido." }, 400);
+    const sitio = (cfg.negocio.web || (cfg.dominios && cfg.dominios[0]) || "https://agencia-js.com/").replace(/\/?$/, "/");
+    const tok = alAzar(24);
+    await env.CITAS.batch([
+      env.CITAS.prepare("UPDATE al_codigos SET usado = 1 WHERE slug = ?1 AND email = ?2 AND tipo = 'enlace' AND usado = 0").bind(cfg.slug, a.email),
+      env.CITAS.prepare("INSERT INTO al_codigos (slug, email, codigo_hash, expira, tipo) VALUES (?1, ?2, ?3, datetime('now', '+7 days'), 'enlace')").bind(cfg.slug, a.email, await sha256(tok)),
+    ]);
+    const enviado = await correo(env, cfg, a.email, a.nombre, `Tu acceso a ${cfg.negocio.nombre}`, correoEnlace(cfg, a.nombre, `${sitio}api/enlace?t=${tok}`));
+    if (!enviado) return res({ error: "No se pudo enviar el correo. Revisa el remitente." }, 502);
+    return res({ ok: true, email: a.email });
   }
 
   // Quién necesita un toque esta semana: lo que decide si el mes cierra bien

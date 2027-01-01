@@ -699,7 +699,8 @@ async function verAlumna(id) {
        <button class="btn sm" type="button" id="cobrar">Apuntar un cobro</button>
        <button class="btn sm" type="button" id="notaInt">${a.nota_interna ? "Cambiar la nota" : "+ Nota para el equipo"}</button>
        <button class="btn sm" type="button" id="cumpleBtn">${a.nacimiento ? "Cambiar el cumpleaños" : "+ Cumpleaños"}</button>
-       <button class="btn sm" type="button" id="matBtn">${a.sin_matricula ? "Volver a cobrar matrícula" : "Eximir de matrícula"}</button></div>
+       <button class="btn sm" type="button" id="matBtn">${a.sin_matricula ? "Volver a cobrar matrícula" : "Eximir de matrícula"}</button>
+       <button class="btn sm" type="button" id="enlaceBtn">Enviar enlace de acceso</button></div>
      ${a.nota_interna ? `<p class="int" style="display:block;margin:0 0 10px">⚠ ${esc(a.nota_interna)}</p>` : ""}
      <h3 style="font-size:.9rem;color:var(--c);margin:14px 0 6px">Bonos</h3>
      ${d.bonos.length ? d.bonos.map((b) => `<div class="fila" style="cursor:default"><div><b>${esc(b.nombre)}</b><span>${corto(b.inicio)} → ${corto(b.fin)} · ${b.sem ? b.sem + "/semana" : "sin límite"}${b.recurrente && b.stripe_sub ? " · se renueva sola" : ""}</span></div>
@@ -753,6 +754,14 @@ async function verAlumna(id) {
     const r = await api("panel/alumna/cumple", { id, nacimiento: n.trim() });
     if (r && r.error) { alert(r.error); return; }
     verAlumna(id);
+  };
+  $("enlaceBtn").onclick = async () => {
+    if (!a.email) { alert("Esta alumna no tiene correo. Añádeselo primero."); return; }
+    if (!confirm("¿Enviar a " + (a.nombre || a.email) + " un correo con un enlace para entrar en su cuenta (y pagar su bono si se lo has reservado)?\n\nSe enviará a: " + a.email)) return;
+    try {
+      const r = await api("panel/alumna/enlace", { id });
+      alert("Enlace de acceso enviado a " + (r.email || a.email) + ". Le vale durante 7 días y es de un solo uso.");
+    } catch (e) { alert(e.message || "No se pudo enviar el enlace."); }
   };
   $("matBtn").onclick = async () => {
     const quita = !a.sin_matricula;
